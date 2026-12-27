@@ -13,11 +13,12 @@
   flex-direction: column;
   gap: var(--folio-1);
   justify-self: start;
+  min-width: min(9rem, 100%);
   max-width: 100%;
-  padding: var(--folio-3) var(--folio-4);
+  padding: var(--folio-2) var(--folio-3);
   border-radius: var(--folio-radius);
   font-size: var(--folio-small);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--text);
   text-decoration: none;
   background: var(--fill);
@@ -44,7 +45,7 @@
   transform: translateX(-3px);
 }
 
-.md-typeset .folio-pager__next {
+.md-typeset .folio-pager .folio-pager__next {
   grid-column: 2;
   justify-self: end;
   align-items: flex-end;

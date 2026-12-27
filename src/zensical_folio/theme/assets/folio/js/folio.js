@@ -1,7 +1,93 @@
 // Folio's small behaviours. Every page is complete without this file.
 (() => {
+  // Colors for the home terminal and the install commands, with the classes of the code blocks.
+  const put = (parent, cls, text) => {
+    if (!text) return;
+    const node = document.createElement('span');
+    if (cls) node.className = cls;
+    node.textContent = text;
+    parent.append(node);
+  };
+  const shell = (parent, text) => {
+    for (let at = 0; at < text.length; ) {
+      const rest = text.slice(at);
+      const before = text.slice(0, at).trimEnd();
+      let m;
+      let cls = null;
+      if ((m = /^\s+/.exec(rest))) cls = null;
+      else if ((m = /^(?:"(?:[^"\\]|\\.)*"|'[^']*')/.exec(rest))) cls = 's2';
+      else if ((m = /^\$\{?[\w]+\}?/.exec(rest))) cls = 'nv';
+      else if ((m = /^--?[\w-]+/.exec(rest))) cls = 'nb';
+      else if ((m = /^#.*/.exec(rest))) cls = 'c1';
+      else if ((m = /^\d+(?:\.\d+)?\b/.exec(rest))) cls = 'mi';
+      else if ((m = /^[\w./-]+/.exec(rest))) cls = !before || /[|&;]$/.test(before) ? 'nf' : null;
+      else m = [rest[0]];
+      put(parent, cls, m[0]);
+      at += m[0].length;
+    }
+  };
+  const value = (parent, text) => {
+    let m;
+    if ((m = /^(?:"(?:[^"\\]|\\.)*"|'[^']*')/.exec(text))) put(parent, 's2', m[0]);
+    else if ((m = /^(?:true|false)\b/.exec(text))) put(parent, 'kc', m[0]);
+    else if ((m = /^\d+(?:\.\d+)?\b/.exec(text))) put(parent, 'mi', m[0]);
+    else m = null;
+    const rest = text.slice(m ? m[0].length : 0);
+    const comment = rest.search(/\s#/);
+    if (comment === -1) put(parent, null, rest);
+    else {
+      put(parent, null, rest.slice(0, comment + 1));
+      put(parent, 'c1', rest.slice(comment + 1));
+    }
+  };
+  const toml = (parent, text) => {
+    let m;
+    if ((m = /^(\s*)(\[\[?[^\]\s]+\]?\])(\s*)(#.*)?$/.exec(text))) {
+      put(parent, null, m[1]);
+      put(parent, 'k', m[2]);
+      put(parent, null, m[3]);
+      put(parent, 'c1', m[4]);
+      return true;
+    }
+    if ((m = /^(\s*)([\w.-]+)(\s*)(=)(\s*)(.*)$/.exec(text))) {
+      put(parent, null, m[1]);
+      put(parent, 'n', m[2]);
+      put(parent, null, m[3]);
+      put(parent, 'o', m[4]);
+      put(parent, null, m[5]);
+      value(parent, m[6]);
+      return true;
+    }
+    return false;
+  };
+  const paint = () => {
+    for (const line of document.querySelectorAll('.folio-terminal code > span:not([data-painted])')) {
+      const text = line.textContent;
+      const nl = text.endsWith('\n') ? '\n' : '';
+      const body = text.slice(0, text.length - nl.length);
+      line.textContent = '';
+      line.dataset.painted = '';
+      if (line.classList.contains('folio-terminal__cmd') && body.startsWith('$ ')) {
+        put(line, 'gp', '$ ');
+        shell(line, body.slice(2));
+        put(line, null, nl);
+      } else if (toml(line, body)) {
+        put(line, null, nl);
+      } else {
+        line.textContent = text;
+      }
+    }
+    for (const command of document.querySelectorAll('[data-folio-command]:not([data-painted])')) {
+      const text = command.textContent;
+      command.textContent = '';
+      command.dataset.painted = '';
+      shell(command, text);
+    }
+  };
+
   // Once for each page, also after instant navigation swaps the content.
   const page = () => {
+    paint();
     for (const button of document.querySelectorAll('[data-folio-copy]')) {
       if (!navigator.clipboard) break;
       button.hidden = false;

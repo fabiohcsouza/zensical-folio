@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.4
+
+- Syntax colors in the home terminal and the install commands, using the code block colors.
+- Previous and next now sit at the edges of the content, with a larger minimum width and
+  slimmer cards.
+
 ## 0.0.3
 
 - Fixed: nested docstrings in an API reference (mkdocstrings) had a bar down the left

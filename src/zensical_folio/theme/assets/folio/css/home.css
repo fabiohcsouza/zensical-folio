@@ -97,7 +97,7 @@
   color: var(--muted);
 }
 
-.folio-terminal span {
+.folio-terminal code > span {
   animation: folio-fade 300ms var(--folio-ease) backwards;
 }
 
@@ -105,12 +105,23 @@
   color: var(--text);
 }
 
-.folio-terminal span:nth-child(2) { animation-delay: 120ms; }
-.folio-terminal span:nth-child(3) { animation-delay: 240ms; }
-.folio-terminal span:nth-child(4) { animation-delay: 360ms; }
-.folio-terminal span:nth-child(5) { animation-delay: 480ms; }
-.folio-terminal span:nth-child(6) { animation-delay: 600ms; }
-.folio-terminal span:nth-child(n + 7) { animation-delay: 720ms; }
+.folio-terminal code > span:nth-child(2) { animation-delay: 120ms; }
+.folio-terminal code > span:nth-child(3) { animation-delay: 240ms; }
+.folio-terminal code > span:nth-child(4) { animation-delay: 360ms; }
+.folio-terminal code > span:nth-child(5) { animation-delay: 480ms; }
+.folio-terminal code > span:nth-child(6) { animation-delay: 600ms; }
+.folio-terminal code > span:nth-child(n + 7) { animation-delay: 720ms; }
+
+/* Token colors of the home terminal and the install commands, as in code blocks. */
+:is(.folio-terminal, .folio-command) :is(.gp) { color: var(--muted); }
+:is(.folio-terminal, .folio-command) :is(.k, .kc, .nb, .nt) { color: var(--md-code-hl-keyword-color); }
+:is(.folio-terminal, .folio-command) :is(.nf, .nn) { color: var(--md-code-hl-function-color); }
+:is(.folio-terminal, .folio-command) :is(.s1, .s2) { color: var(--md-code-hl-string-color); }
+:is(.folio-terminal, .folio-command) :is(.mi) { color: var(--md-code-hl-number-color); }
+:is(.folio-terminal, .folio-command) :is(.c, .c1) { color: var(--md-code-hl-comment-color); }
+:is(.folio-terminal, .folio-command) :is(.nv) { color: var(--md-code-hl-variable-color); }
+:is(.folio-terminal, .folio-command) :is(.n) { color: var(--md-code-hl-name-color); }
+:is(.folio-terminal, .folio-command) :is(.o) { color: var(--md-code-hl-operator-color); }
 
 .folio-picture {
   margin: 0;
