@@ -224,7 +224,8 @@
       nav[data-folio] ul ul ul { padding-left: .6rem; }
       nav[data-folio] span { display: block; padding: .6rem .6rem .2rem; font-size: .6rem; color: var(--muted); }
       nav[data-folio] a { display: block; padding: .4rem .6rem; border-radius: .4rem; font-size: .7rem; color: var(--text); text-decoration: none; }
-      nav[data-folio] a:is(:hover, :focus-visible, [aria-current]) { background: var(--fill); }
+      nav[data-folio] a:is(:hover, :focus-visible) { background: var(--fill); }
+      nav[data-folio] a[aria-current] { font-weight: 700; }
       nav[data-folio] a { outline: 0 !important; }
       /* No borders in the panel: its fill already sets it apart. */
       dialog > div:last-child, dialog > div:last-child > div + div, ${empty},
