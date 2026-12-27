@@ -2,6 +2,7 @@
 
 ## 0.0.7
 
+- A closed collapsible block had less space under its title than over it.
 - Shell blocks color commands the highlighter does not know, such as `uv add my-app`.
 - `home.sidebar: true` keeps the menu beside a home page.
 - `home.code: true` puts the page's first code block at the top, typed like the terminal.

@@ -271,7 +271,8 @@
   background: none;
 }
 
-[data-md-color-scheme] .md-typeset details:not(.folio-onpage) > summary {
+/* :is() keeps this as specific as the rule above, so it wins: equal space over and under. */
+[data-md-color-scheme] .md-typeset details:not(.folio-onpage) > :is(.admonition-title, summary) {
   padding-bottom: var(--folio-3);
 }
 
