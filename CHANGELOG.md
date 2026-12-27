@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `partials/home/extra.html`: an empty place on the home page for your own block, under the buttons.
+
 ## 0.0.8
 
 - Before you type, the search panel lists the pages in the menu's order. Arrows move through them. The panel has no borders.
