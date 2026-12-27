@@ -22,6 +22,7 @@ my-project/
     ├── main.html                  replaces the theme's main.html
     └── partials/
         └── home/
+            ├── extra.html         your own block, under the buttons
             └── highlights.html    replaces the highlight area
 ```
 
@@ -36,6 +37,11 @@ It can read `home`, the front matter of the page:
   <p>{{ home.formats | join(", ") }}</p>
 </section>
 ```
+
+## Your own block
+
+`overrides/partials/home/extra.html` is empty in the theme. What you put there shows under the
+buttons, above the highlights, which stay as they are. It can read `home` too.
 
 ## The whole page
 

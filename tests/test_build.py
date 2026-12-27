@@ -163,3 +163,20 @@ def test_home_with_sidebar_keeps_the_menu() -> None:
     home = (THEME / "home.html").read_text(encoding="utf-8")
     css = (THEME / "assets/folio/css/home.css").read_text(encoding="utf-8")
     assert "folio-home--sidebar" in home and ":not(.folio-home--sidebar)" in css
+
+
+def test_home_has_an_empty_place_for_a_block_of_your_own(tmp_path: Path) -> None:
+    partial = tmp_path / "overrides" / "partials" / "home" / "extra.html"
+    partial.parent.mkdir(parents=True)
+    partial.write_text('<p id="own">{{ home.title }}</p>', encoding="utf-8")
+    front = "---\ntemplate: home.html\nhome:\n  title: Mine\n---\n"
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "index.md").write_text(front, encoding="utf-8")
+    (tmp_path / "zensical.toml").write_text(CONFIG, encoding="utf-8")
+    subprocess.run(
+        [sys.executable, "-m", "zensical", "build", "--strict"],
+        cwd=tmp_path,
+        check=True,
+        timeout=300,
+    )
+    assert '<p id="own">Mine</p>' in (tmp_path / "site" / "index.html").read_text(encoding="utf-8")
