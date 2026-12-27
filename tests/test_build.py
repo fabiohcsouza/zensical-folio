@@ -117,3 +117,11 @@ def test_appearance_options_reach_the_page_and_unknown_ones_are_dropped(
     assert found
     assert found.group(1).strip() == expected
     assert 'id="folio-look"' in page
+
+
+def test_home_terminal_hides_text_only_through_an_animation() -> None:
+    css = THEME / "assets/folio/css"
+    home = (css / "home.css").read_text(encoding="utf-8")
+    assert "animation: folio-type" in home
+    assert home.count("visibility: hidden") == 1  # keyframe only: without animation, all shows
+    assert "animation: none !important" in (css / "appearance.css").read_text(encoding="utf-8")

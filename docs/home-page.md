@@ -37,6 +37,9 @@ home:
 | `highlights_title` | Heading over the highlights.                                               |
 | `install`          | A command, or a list of `label` and `command` shown as tabs (up to four).  |
 
+The terminal types its lines letter by letter. With animations off, or reduced motion in
+the system, it shows them at once.
+
 Text written below the front matter appears after the install block.
 
 ## A picture instead of the terminal

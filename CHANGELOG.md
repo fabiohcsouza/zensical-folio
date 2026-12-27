@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.5
+
+- The home terminal types its text letter by letter. With animations off, or reduced motion
+  in the system, it shows at once.
+- Portuguese docs: the footer link to the install page is now "Instalação".
+
 ## 0.0.4
 
 - Syntax colors in the home terminal and the install commands, using the code block colors.

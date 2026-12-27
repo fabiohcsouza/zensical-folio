@@ -97,20 +97,19 @@
   color: var(--muted);
 }
 
-.folio-terminal code > span {
-  animation: folio-fade 300ms var(--folio-ease) backwards;
+/* Typed: each character waits for its turn. Animations off shows everything at once. */
+.folio-terminal i {
+  font-style: normal;
+  animation: folio-type 1ms calc(var(--at) * 30ms) backwards;
+}
+
+@keyframes folio-type {
+  from { visibility: hidden; }
 }
 
 .folio-terminal__cmd {
   color: var(--text);
 }
-
-.folio-terminal code > span:nth-child(2) { animation-delay: 120ms; }
-.folio-terminal code > span:nth-child(3) { animation-delay: 240ms; }
-.folio-terminal code > span:nth-child(4) { animation-delay: 360ms; }
-.folio-terminal code > span:nth-child(5) { animation-delay: 480ms; }
-.folio-terminal code > span:nth-child(6) { animation-delay: 600ms; }
-.folio-terminal code > span:nth-child(n + 7) { animation-delay: 720ms; }
 
 /* Token colors of the home terminal and the install commands, as in code blocks. */
 :is(.folio-terminal, .folio-command) :is(.gp) { color: var(--muted); }

@@ -1,6 +1,6 @@
 [project]
 name = "zensical-folio"
-version = "0.0.4"
+version = "0.0.5"
 description = "A documentation theme for Zensical, styled after the shadcn docs."
 readme = "README.md"
 license = "MIT"
