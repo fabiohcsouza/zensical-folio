@@ -17,7 +17,7 @@ The preview is a picture or a text block. Tabs with the same label switch togeth
 === "Code"
 
     ```python
-    from ardor.widgets import ProgressBar
+    from my_project.widgets import ProgressBar
 
     bar = ProgressBar(total=100, label="Downloading")
     bar.advance(68)
