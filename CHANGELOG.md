@@ -4,6 +4,7 @@
 
 - `extra.folio.mermaid`: path to your own copy of Mermaid, so diagrams are drawn without a
   CDN. Without it they stay as code, as before.
+- Appearance panel: the chosen button is filled, without a border.
 
 ## 0.0.5
 

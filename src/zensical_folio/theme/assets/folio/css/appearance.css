@@ -1,5 +1,5 @@
 /* The Appearance panel: small titles, one segmented control per row, the chosen
-   segment on --surface with a ring. */
+   segment filled, without a border. */
 .folio-look {
   position: fixed;
   inset: calc(var(--folio-header) + 0.2rem) 0.4rem auto auto;
@@ -81,8 +81,8 @@
 }
 
 .folio-seg__item:has(:checked) {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--accent), 0 1px 2px #0002;
+  background: light-dark(#fff, #ffffff1f);
+  box-shadow: 0 1px 3px #0000001f;
 }
 
 .folio-seg__item:has(:focus-visible),
@@ -121,8 +121,10 @@
   background: none;
 }
 
+.folio-seg--accent .folio-seg__item:has(:checked),
 .folio-seg--accent .folio-seg__item:not(:has(:checked)):hover {
   background: none;
+  box-shadow: none;
 }
 
 .folio-seg--accent .folio-seg__item:hover .folio-dot {
