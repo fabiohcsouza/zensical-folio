@@ -60,6 +60,25 @@
     }
     return false;
   };
+  // One span for each character, so CSS can show them one after the other.
+  const type = (lines) => {
+    let at = 0;
+    for (const line of lines) {
+      const walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      const texts = [];
+      while (walker.nextNode()) texts.push(walker.currentNode);
+      for (const text of texts) {
+        text.replaceWith(
+          ...[...text.data].map((char) => {
+            const node = document.createElement('i');
+            node.textContent = char;
+            node.style.setProperty('--at', at++);
+            return node;
+          }),
+        );
+      }
+    }
+  };
   const paint = () => {
     for (const line of document.querySelectorAll('.folio-terminal code > span:not([data-painted])')) {
       const text = line.textContent;
@@ -76,6 +95,10 @@
       } else {
         line.textContent = text;
       }
+    }
+    for (const terminal of document.querySelectorAll('.folio-terminal:not([data-typed])')) {
+      terminal.dataset.typed = '';
+      type(terminal.querySelectorAll('code > span'));
     }
     for (const command of document.querySelectorAll('[data-folio-command]:not([data-painted])')) {
       const text = command.textContent;

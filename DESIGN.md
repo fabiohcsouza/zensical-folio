@@ -11,7 +11,8 @@ Organisation after the uv docs, look after the shadcn docs. Values live in
 - Density changes space, never text size. Phones keep 40px targets.
 - Motion takes 120 to 200ms with `--folio-ease`, transform and opacity where possible. It
   stops with the Animations switch, or with reduced motion until the reader uses it. No
-  scroll reveal, glow, gradients or 3D.
+  scroll reveal, glow, gradients or 3D. One exception: the home terminal types letter by
+  letter, 30ms each.
 - Selection is a neutral fill (`--fill`). No side borders, decorative or colored.
 - Lines (`--line`) separate the header and table rows; blocks are told apart by `--solid`.
 - Geist for text, Geist Mono for code, both served by the site.
