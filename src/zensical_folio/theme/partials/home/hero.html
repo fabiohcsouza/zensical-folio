@@ -1,4 +1,4 @@
-{% set media = home.picture or home.terminal %}
+{% set media = home.pictures or home.picture or home.terminal %}
 <section class="folio-hero{% if media %} folio-hero--media{% endif %}">
   <div class="folio-hero__text">
     <h1>{{ home.name or config.site_name }}</h1>
@@ -6,7 +6,7 @@
     {% if home.buttons %}
       <div class="folio-actions">
         {% for b in home.buttons %}
-          <a class="folio-button{% if loop.first %} folio-button--primary{% endif %}" href="{{ b.href if '//' in b.href else b.href | url }}">{{ b.label }}</a>
+          <a class="folio-button{% if loop.first %} folio-button--primary{% endif %}" href="{{ b.href if '//' in b.href else b.href | url }}">{% if b.icon %}<span aria-hidden="true">{% include ".icons/" ~ b.icon ~ ".svg" %}</span>{% endif %}{{ b.label }}</a>
         {% endfor %}
       </div>
     {% endif %}
@@ -15,6 +15,16 @@
     {#- Prompts and output are not for pasting: no-copy keeps the built-in button away. -#}
     <pre class="folio-terminal no-copy" tabindex="0"><code>{% for line in home.terminal %}<span{% if line[:2] == "$ " %} class="folio-terminal__cmd"{% endif %}>{{ line | e }}
 </span>{% endfor %}</code></pre>
+  {% elif home.pictures %}
+    <div class="folio-picture folio-slides md-typeset">
+      {% for p in home.pictures %}
+        <figure>
+          <img class="folio-only-light" src="{{ p.light | url }}" alt="{{ p.alt | e }}">
+          <img class="folio-only-dark" src="{{ (p.dark or p.light) | url }}" alt="{{ p.alt | e }}">
+          {% if p.caption %}<figcaption>{{ p.caption | e }}</figcaption>{% endif %}
+        </figure>
+      {% endfor %}
+    </div>
   {% elif home.picture %}
     <figure class="folio-picture md-typeset">
       {% set light = home.picture.light %}

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Home buttons take an `icon`.
+- Slideshow of pictures: `home.pictures` on the home page, `<div class="folio-slides">` in a
+  page. Arrows, dots, keyboard and swipe; no autoplay.
 - Mermaid diagrams: boxes are a fill without a border. Divider lines inside class diagram boxes
   are gone with it.
 - Buttons and card grids in a page: filled, without borders. The primary button's text was

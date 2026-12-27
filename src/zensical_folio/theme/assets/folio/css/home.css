@@ -63,6 +63,18 @@
   transition: opacity 150ms, transform 150ms var(--folio-ease);
 }
 
+.folio-button svg {
+  display: block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: var(--folio-2);
+  fill: currentcolor;
+}
+
+.folio-button svg.lucide {
+  fill: none;
+}
+
 .folio-button:hover {
   opacity: 0.82;
 }

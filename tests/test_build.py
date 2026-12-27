@@ -143,3 +143,11 @@ def test_diagram_colours_that_paint_text_stay_readable() -> None:
     assert "--md-mermaid-sequence-number-bg-color: var(--text);" in css
     assert "--md-mermaid-sequence-number-fg-color: var(--page);" in css
     assert "--md-mermaid-sequence-label-fg-color: var(--text);" in css
+
+
+def test_home_pictures_become_a_slideshow(tmp_path: Path) -> None:
+    site = build(tmp_path)
+    home = (THEME / "partials/home/hero.html").read_text(encoding="utf-8")
+    assert "home.pictures" in home and "folio-slides" in home
+    assert (site / "assets/folio/js/slides.js").is_file()
+    assert "assets/folio/js/slides.js" in (site / "index.html").read_text(encoding="utf-8")

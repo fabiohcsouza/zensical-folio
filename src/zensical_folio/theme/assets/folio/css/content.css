@@ -571,3 +571,112 @@ html:has(.zoom[open]) {
   border: 0;
   box-shadow: none;
 }
+
+/* Slideshow. Without JS the block itself scrolls; with it, the track inside does. */
+.folio-slides:not([data-ready]),
+.folio-slides__track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.folio-slides {
+  min-width: 0;
+}
+
+.md-typeset .folio-slides figure,
+.folio-slides.md-typeset figure {
+  display: block;
+  flex: 0 0 100%;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  scroll-snap-align: start;
+}
+
+.folio-slides figure img {
+  max-width: 100%;
+}
+
+.folio-slides figure figcaption {
+  max-width: none;
+  margin: var(--folio-2) 0 0;
+  font-style: normal;
+  color: var(--muted);
+}
+
+.folio-slides__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--folio-1);
+  margin-top: var(--folio-2);
+}
+
+.folio-slides__bar button {
+  display: grid;
+  place-content: center;
+  width: var(--folio-control);
+  height: var(--folio-control);
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
+}
+
+.folio-slides__bar button:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-slides__bar svg {
+  width: 0.8rem;
+  height: 0.8rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+}
+
+.folio-slides__bar .folio-slides__dot {
+  width: 1.1rem;
+}
+
+.folio-slides__dot::before {
+  content: "";
+  width: 0.3rem;
+  height: 0.3rem;
+  border-radius: 50%;
+  background: currentcolor;
+  opacity: 0.4;
+}
+
+.folio-slides__dot[aria-current]::before {
+  color: var(--text);
+  background: var(--text);
+  opacity: 1;
+}
+
+@media screen and (max-width: 44.984375em) {
+  .folio-slides__bar button {
+    width: var(--folio-tap);
+    height: var(--folio-tap);
+  }
+
+  .folio-slides__bar .folio-slides__dot {
+    width: 1.4rem;
+  }
+}
+
+@media print {
+  .folio-slides:not([data-ready]),
+  .folio-slides__track {
+    display: block;
+  }
+
+  .folio-slides__bar {
+    display: none;
+  }
+}

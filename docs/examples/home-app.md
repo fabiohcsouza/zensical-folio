@@ -1,16 +1,16 @@
 ---
 title: My app
-description: A home page with a picture of the app.
+description: A home page with pictures of the app.
 template: home.html
 home:
   name: My app
   buttons:
-    - { label: Download, href: ../../install/ }
-    - { label: Read the docs, href: ../component/ }
-  picture:
-    light: assets/images/docs-light.png
-    dark: assets/images/docs-dark.png
-    alt: The main window
+    - { label: Get started, href: ../getting-started/, icon: lucide/rocket }
+    - { label: API, href: ../api/, icon: lucide/code }
+    - { label: GitHub, href: "https://github.com/example/my-app", icon: fontawesome/brands/github }
+  pictures:
+    - { light: assets/images/docs-light.png, dark: assets/images/docs-dark.png, alt: A documentation page, caption: A documentation page. }
+    - { light: assets/images/home-light.png, dark: assets/images/home-dark.png, alt: The home page, caption: The home page. }
   highlights_title: What it does
   highlights:
     - { icon: lucide/zap, title: Fast, text: Opens in under a second. }
