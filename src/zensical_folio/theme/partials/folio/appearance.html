@@ -1,0 +1,50 @@
+{#- The Appearance button and its panel, a native popover. Hidden without JavaScript. -#}
+{% include "partials/folio/words.html" %}
+{% macro group(key, legend, options) %}
+  <fieldset class="folio-look__group">
+    <legend>{{ legend }}</legend>
+    <div class="folio-seg">
+      {% for value, label in options %}
+        <label class="folio-seg__item">
+          <span>{{ label }}</span>
+          <input type="radio" name="folio-{{ key }}" value="{{ value }}">
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+{% endmacro %}
+<button type="button" class="md-header__button md-icon folio-look__button" popovertarget="folio-look" aria-label="{{ words.appearance }}" title="{{ words.appearance }}" aria-expanded="false" hidden>
+  {% include ".icons/lucide/palette.svg" %}
+</button>
+<div class="folio-look" id="folio-look" popover role="dialog" aria-label="{{ words.appearance }}">
+  {% if config.theme.palette %}
+    {% include "partials/palette.html" %}
+  {% endif %}
+  {#- The chosen accent's name, at the right end of the title line. An unknown
+      project value is the default, as in appearance_head.html. -#}
+  {% set accent = ((config.extra.folio or {}).appearance or {}).accent %}
+  {% if accent not in ["default", "blue", "violet", "pink", "red", "orange", "yellow", "green"] %}
+    {% set accent = "default" %}
+  {% endif %}
+  <fieldset class="folio-look__group">
+    <legend>{{ words.accent }}<span class="folio-look__hint" data-accent-name>
+      {%- for value, label in words.accents %}{% if value == accent %}{{ label }}{% endif %}{% endfor -%}
+    </span></legend>
+    <div class="folio-seg folio-seg--accent">
+      {% for value, label in words.accents %}
+        <label class="folio-seg__item folio-seg__item--dot">
+          <span class="folio-dot folio-dot--{{ value }}" aria-hidden="true"></span>
+          <input type="radio" name="folio-accent" value="{{ value }}" aria-label="{{ label }}" title="{{ label }}">
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
+  {{ group("density", words.density, words.densities) }}
+  {{ group("text", words.text_size, [["90", "90%"], ["100", "100%"], ["110", "110%"], ["125", "125%"]]) }}
+  {{ group("width", words.text_width, words.widths) }}
+  <label class="folio-switch">
+    <span>{{ words.motion }}</span>
+    <input type="checkbox" role="switch">
+  </label>
+  <button type="button" class="folio-look__reset">{{ words.reset }}</button>
+</div>

@@ -1,5 +1,5 @@
 ---
-description: A home page written in front matter, with no HTML.
+description: A home page written in front matter.
 ---
 
 # Home page

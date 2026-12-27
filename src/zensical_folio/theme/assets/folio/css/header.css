@@ -68,8 +68,8 @@
   display: inline-grid;
   flex: none;
   place-content: center;
-  width: 1.6rem;
-  height: 1.6rem;
+  width: var(--folio-control);
+  height: var(--folio-control);
   margin: 0;
   padding: 0;
   border-radius: var(--folio-radius-s);
@@ -148,7 +148,7 @@
 @media screen and (min-width: 45em) {
   .folio-header .md-search__button {
     width: 11rem;
-    height: 1.6rem;
+    height: var(--folio-control);
     border: 0;
     font-size: var(--folio-small);
     color: var(--muted);
@@ -162,16 +162,16 @@
   }
 
   .folio-header .md-search__button::before {
-    top: 0.42rem;
+    top: calc(var(--folio-control) / 2 - 0.38rem);
     width: 0.7rem;
     height: 0.7rem;
   }
 
   .folio-header .md-search__button::after {
-    top: 0.22rem;
+    top: calc(var(--folio-control) / 2 - 0.58rem);
     right: 0.25rem;
     padding: 0 var(--folio-2);
-    border-radius: 4px;
+    border-radius: var(--folio-radius-xs);
     font-family: var(--md-code-font-family);
     font-size: 0.55rem;
     line-height: 1.1rem;
@@ -199,13 +199,13 @@
   .folio-header .md-header__button:not([hidden]),
   .folio-header .folio-burger:not([hidden]),
   .folio-header .md-search__button {
-    width: 2rem;
-    height: 2rem;
+    width: var(--folio-tap);
+    height: var(--folio-tap);
   }
 
   .folio-brand {
     min-width: 0;
-    min-height: 2rem;
+    min-height: var(--folio-tap);
     flex: 0 1 auto;
   }
 
@@ -229,8 +229,8 @@
   }
 
   .folio-header .md-search__button::before {
-    top: 0.6rem;
-    left: 0.6rem;
+    top: calc(var(--folio-tap) / 2 - 0.4rem);
+    left: calc(var(--folio-tap) / 2 - 0.4rem);
     width: 0.8rem;
     height: 0.8rem;
   }
@@ -240,6 +240,12 @@
    the page: fade the page behind it while it holds the focus. */
 body:has(> div:not([data-md-component], .md-container):focus-within) > :is(.md-header, .md-container) {
   opacity: 0.04;
+}
+
+body > div:not([data-md-component], .md-container):focus-within {
+  left: 0;
+  width: 100%;
+  animation: folio-enter 160ms var(--folio-ease);
 }
 
 /* The repository and the package, beside the search. */
@@ -337,9 +343,9 @@ body:has(> div:not([data-md-component], .md-container):focus-within) > :is(.md-h
   }
 
   .folio-nav .folio-repo {
-    min-width: 2rem;
-    min-height: 2rem;
-    height: 2rem;
+    min-width: var(--folio-tap);
+    min-height: var(--folio-tap);
+    height: var(--folio-tap);
     margin: 0;
   }
 }

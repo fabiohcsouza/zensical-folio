@@ -1,12 +1,19 @@
-{#- System, light, dark. The button shows the current one; a click takes the next. -#}
+{#- System, light, dark, inside the Appearance panel. The built-in script reads the
+    inputs of this component and keeps the choice. It hides whatever follows an input,
+    so each input comes last in its label. -#}
 {% include "partials/folio/words.html" %}
 {% set modes = [words.system, words.light, words.dark] %}
-<form class="md-header__option" data-md-component="palette">
-  {% for option in config.theme.palette %}
-    {% set label = words.theme ~ ": " ~ modes[loop.index0 % 3] %}
-    <input class="md-option" data-md-color-media="{{ option.media }}" data-md-color-scheme="{{ option.scheme | d('default', true) }}" data-md-color-primary="{{ option.primary | d('white', true) }}" data-md-color-accent="{{ option.accent | d('indigo', true) }}" aria-label="{{ label }}" type="radio" name="__palette" id="__palette_{{ loop.index0 }}">
-    <label class="md-header__button md-icon" title="{{ label }}" for="__palette_{{ loop.index % loop.length }}" hidden>
-      {% include ".icons/" ~ option.toggle.icon ~ ".svg" %}
-    </label>
-  {% endfor %}
+<form data-md-component="palette">
+  <fieldset class="folio-look__group">
+    <legend>{{ words.mode }}</legend>
+    <div class="folio-seg">
+      {% for option in config.theme.palette %}
+        <label class="folio-seg__item">
+          {% include ".icons/" ~ option.toggle.icon ~ ".svg" %}
+          <span>{{ modes[loop.index0 % 3] }}</span>
+          <input data-md-color-media="{{ option.media }}" data-md-color-scheme="{{ option.scheme | d('default', true) }}" data-md-color-primary="{{ option.primary | d('white', true) }}" data-md-color-accent="{{ option.accent | d('indigo', true) }}" type="radio" name="__palette" id="__palette_{{ loop.index0 }}">
+        </label>
+      {% endfor %}
+    </div>
+  </fieldset>
 </form>

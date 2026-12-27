@@ -1,19 +1,53 @@
+{#- The footer, built only from settings that exist: brand and description, one column of
+    links, one column of project links, then the licence line and the attribution. -#}
+{% include "partials/folio/words.html" %}
+{% set folio = config.extra.folio or {} %}
 <footer class="md-footer folio-footer">
   <div class="folio-footer__inner">
-    {% if (page.previous_page or page.next_page) and not (page.meta and (page.meta.home or (page.meta.hide and "footer" in page.meta.hide))) %}
-      <nav class="folio-pager" aria-label="{{ lang.t('footer') }}">
-        {% if page.previous_page and "//" not in page.previous_page.url %}
-          <a class="folio-pager__prev" href="{{ page.previous_page.url | url }}">
-            <span>{% include ".icons/lucide/arrow-left.svg" %}{{ lang.t("footer.previous") }}</span>{{ page.previous_page.title }}
-          </a>
-        {% endif %}
-        {% if page.next_page and "//" not in page.next_page.url %}
-          <a class="folio-pager__next" href="{{ page.next_page.url | url }}">
-            <span>{{ lang.t("footer.next") }}{% include ".icons/lucide/arrow-right.svg" %}</span>{{ page.next_page.title }}
-          </a>
-        {% endif %}
-      </nav>
-    {% endif %}
-    {% if config.copyright %}<p class="folio-copyright">{{ config.copyright }}</p>{% endif %}
+    <div class="folio-footer__cols">
+      <div class="folio-footer__col">
+        <a class="folio-footer__brand" href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}">
+          {% include "partials/logo.html" %}<span>{{ config.site_name }}</span>
+        </a>
+        {% if config.site_description %}<p>{{ config.site_description }}</p>{% endif %}
+      </div>
+      {% if folio.links %}
+        <nav class="folio-footer__col" aria-label="{{ words.documentation }}">
+          <h3>{{ words.documentation }}</h3>
+          <ul>
+            {% for l in folio.links %}
+              <li><a href="{{ l.href if '//' in l.href else l.href | url }}">{{ l.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+      {% endif %}
+      {% if folio.github or folio.pypi %}
+        <nav class="folio-footer__col" aria-label="{{ words.project }}">
+          <h3>{{ words.project }}</h3>
+          <ul>
+            {% if folio.github %}
+              {% set href = folio.github if "//" in folio.github else "https://github.com/" ~ folio.github %}
+              {#- A full URL that is not github.com gets the repository link alone. -#}
+              {% if "//" not in folio.github or "github.com/" in folio.github %}
+                <li><a href="{{ href }}">GitHub</a></li>
+                <li><a href="{{ href }}/releases">{{ words.releases }}</a></li>
+                <li><a href="{{ href }}/issues">{{ words.issues }}</a></li>
+              {% else %}
+                <li><a href="{{ href }}">{{ words.repository }}</a></li>
+              {% endif %}
+            {% endif %}
+            {% if folio.pypi %}
+              <li><a href="https://pypi.org/project/{{ folio.pypi | urlencode }}/">PyPI</a></li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+    <div class="folio-footer__bottom">
+      {% if config.copyright %}<p>{{ config.copyright }}</p>{% endif %}
+      {% if config.extra.generator != false %}
+        <p>{{ words.made_with }} <a href="https://zensical.org/">Zensical</a> {{ words.and }} <a href="https://github.com/fabiohcsouza/zensical-folio">Folio</a></p>
+      {% endif %}
+    </div>
   </div>
 </footer>

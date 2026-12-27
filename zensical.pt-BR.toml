@@ -2,7 +2,7 @@
 [project]
 site_name = "Folio"
 site_url = "https://fabiohcsouza.github.io/zensical-folio/pt-BR/"
-site_description = "Um tema de documentação discreto para o Zensical."
+site_description = "Um tema de documentação para o Zensical, no estilo das docs do shadcn."
 copyright = "Folio é distribuído sob a licença MIT."
 docs_dir = "docs/pt-BR"
 site_dir = "site/pt-BR"
@@ -18,7 +18,6 @@ language = "pt-BR"
 icon.logo = "lucide/book-open"
 
 [project.extra]
-generator = false
 alternate = [
   { name = "English", link = "/zensical-folio/", lang = "en" },
   { name = "Português", link = "/zensical-folio/pt-BR/", lang = "pt-BR" },
@@ -26,4 +25,5 @@ alternate = [
 
 [project.extra.folio]
 github = "fabiohcsouza/zensical-folio"
+pypi = "zensical-folio"
 links = [{ name = "Documentação", href = "install/" }]

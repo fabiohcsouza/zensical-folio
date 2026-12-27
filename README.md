@@ -1,28 +1,35 @@
 # Folio
 
-![~/projects/zensical-folio](assets/images/banner.png)
+![~/projects/zensical-folio](https://raw.githubusercontent.com/fabiohcsouza/zensical-folio/master/assets/images/banner.png)
 
-[![test](https://github.com/fabiohcsouza/zensical-folio/actions/workflows/test.yml/badge.svg)](https://github.com/fabiohcsouza/zensical-folio/actions/workflows/test.yml)
-[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![lint](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/zensical-folio/lint.yml?branch=master&label=lint)](https://github.com/fabiohcsouza/zensical-folio/actions/workflows/lint.yml)
+[![test](https://img.shields.io/github/actions/workflow/status/fabiohcsouza/zensical-folio/test.yml?branch=master&label=test)](https://github.com/fabiohcsouza/zensical-folio/actions/workflows/test.yml)
+[![release](https://img.shields.io/github/v/release/fabiohcsouza/zensical-folio)](https://github.com/fabiohcsouza/zensical-folio/releases/latest)
+[![PyPI](https://img.shields.io/pypi/v/zensical-folio)](https://pypi.org/project/zensical-folio/)
+[![Python](https://img.shields.io/pypi/pyversions/zensical-folio)](https://pypi.org/project/zensical-folio/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/zensical-folio)](https://pypistats.org/packages/zensical-folio)
+[![license](https://img.shields.io/github/license/fabiohcsouza/zensical-folio)](https://github.com/fabiohcsouza/zensical-folio/blob/master/LICENSE)
 
-A quiet documentation theme for [Zensical](https://zensical.org/), in the manner of the
-shadcn docs. Light, dark and system colors, a grouped menu, breadcrumbs, search, pictures
-that open large, English and Portuguese. The visitor's browser loads nothing from third
-parties.
+A documentation theme for [Zensical](https://zensical.org/), styled after the shadcn docs.
+
+- Light, dark and system modes, with a panel for accent, density and text size.
+- Grouped menu, breadcrumbs, search and pictures that open large.
+- Interface in English and Portuguese.
+- No requests to third-party servers.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/images/home-dark.png">
-  <img alt="A home page made with Folio" src="docs/assets/images/home-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/fabiohcsouza/zensical-folio/master/docs/assets/images/home-dark.png">
+  <img alt="A home page made with Folio" src="https://raw.githubusercontent.com/fabiohcsouza/zensical-folio/master/docs/assets/images/home-light.png">
 </picture>
 
 [Documentation](https://fabiohcsouza.github.io/zensical-folio/)
 
 ## Install
 
-Python 3.11 or newer. The package is installed from GitHub, and brings Zensical with it.
+Needs Python 3.11 or newer. Zensical is installed with it.
 
 ```bash
-uv add --dev "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"
+uv add --dev zensical-folio
 ```
 
 ```toml
@@ -41,7 +48,7 @@ uv run zensical serve
 
 ## Configure
 
-All three options are optional.
+All options are optional.
 
 ```toml
 [project.extra.folio]
@@ -50,11 +57,12 @@ pypi = "your-package"
 links = [{ name = "Docs", href = "install/" }]
 ```
 
-| Option   | What it does                                      |
-| -------- | ------------------------------------------------- |
-| `github` | GitHub icon, with release, stars and forks.       |
-| `pypi`   | PyPI icon.                                        |
-| `links`  | Header links: a path in the site, or a full URL.  |
+| Option       | What it does                                           |
+| ------------ | ------------------------------------------------------ |
+| `github`     | GitHub icon, with release, stars and forks.            |
+| `pypi`       | PyPI icon.                                             |
+| `links`      | Header links: a path in the site, or a full URL.       |
+| `appearance` | Defaults for `accent`, `density`, `base` and `radius`. |
 
 The GitHub numbers are read when the site is built. Set `custom_dir = "overrides"` under
 `[project.theme]` and run this before the build:
@@ -63,8 +71,9 @@ The GitHub numbers are read when the site is built. Set `custom_dir = "overrides
 uv run python -m zensical_folio.facts
 ```
 
-A home page is front matter with `template: home.html`. Mermaid diagrams stay as code,
-because the built-in script would fetch Mermaid from a CDN.
+For a home page, set `template: home.html` in the front matter
+([all the keys](https://github.com/fabiohcsouza/zensical-folio/blob/master/docs/home-page.md)). Mermaid diagrams stay as code, because the built-in
+script loads Mermaid from a CDN.
 
 ## Develop
 
@@ -77,4 +86,4 @@ uv run task serve
 ## License
 
 MIT. The bundled Geist fonts are under the
-[SIL Open Font License](src/zensical_folio/theme/assets/folio/fonts/OFL.txt).
+[SIL Open Font License](https://github.com/fabiohcsouza/zensical-folio/blob/master/src/zensical_folio/theme/assets/folio/fonts/OFL.txt).

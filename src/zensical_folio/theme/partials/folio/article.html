@@ -30,4 +30,19 @@
   {% set body = body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') %}
   {{ pager }}
   {{ body | replace("</h1>", "</h1>" ~ under) }}
+  {#- Previous and next, at the end of the content, above the footer's line. -#}
+  {% if (page.previous_page or page.next_page) and not (page.meta and (page.meta.home or (page.meta.hide and "footer" in page.meta.hide))) %}
+    <nav class="folio-pager" aria-label="{{ lang.t('footer') }}">
+      {% if page.previous_page and "//" not in page.previous_page.url %}
+        <a class="folio-pager__prev" href="{{ page.previous_page.url | url }}">
+          <span>{% include ".icons/lucide/arrow-left.svg" %}{{ lang.t("footer.previous") }}</span>{{ page.previous_page.title }}
+        </a>
+      {% endif %}
+      {% if page.next_page and "//" not in page.next_page.url %}
+        <a class="folio-pager__next" href="{{ page.next_page.url | url }}">
+          <span>{{ lang.t("footer.next") }}{% include ".icons/lucide/arrow-right.svg" %}</span>{{ page.next_page.title }}
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
 </article>

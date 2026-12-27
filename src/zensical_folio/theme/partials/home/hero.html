@@ -12,7 +12,8 @@
     {% endif %}
   </div>
   {% if home.terminal %}
-    <pre class="folio-terminal" tabindex="0"><code>{% for line in home.terminal %}<span{% if line[:2] == "$ " %} class="folio-terminal__cmd"{% endif %}>{{ line | e }}
+    {#- Prompts and output are not for pasting: no-copy keeps the built-in button away. -#}
+    <pre class="folio-terminal no-copy" tabindex="0"><code>{% for line in home.terminal %}<span{% if line[:2] == "$ " %} class="folio-terminal__cmd"{% endif %}>{{ line | e }}
 </span>{% endfor %}</code></pre>
   {% elif home.picture %}
     <figure class="folio-picture md-typeset">

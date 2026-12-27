@@ -1,28 +1,28 @@
 ---
-description: Adicione o pacote ao projeto e diga o nome do tema.
+description: Adicione o pacote e escolha o tema.
 ---
 
 # Instalação
 
-O Folio pede Python 3.11 ou mais novo e instala o Zensical junto.
+Precisa do Python 3.11 ou mais novo. O Zensical é instalado junto.
 
 ## Adicionar o pacote
 
 === "uv"
 
     ```bash
-    uv add --dev "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"
+    uv add --dev zensical-folio
     ```
 
 === "pip"
 
     ```bash
-    pip install "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"
+    pip install zensical-folio
     ```
 
 ## Escolher o tema
 
-Um `zensical.toml` na raiz do projeto é o bastante:
+No `zensical.toml`, na raiz do projeto:
 
 ```toml title="zensical.toml"
 [project]

@@ -1,21 +1,27 @@
 /* Code and content tabs. Code scrolls, it does not wrap. */
 .md-typeset code {
   font-size: 0.88em;
-  border-radius: 4px;
+  border-radius: var(--folio-radius-xs);
   font-variant-ligatures: none;
 }
 
+/* The copy button sits on the middle of the first line; a short block grows to hold it. */
 .md-typeset pre {
+  --folio-code: var(--folio-small);
+  --folio-copy: 1.4rem;
+  --folio-pad: max(var(--folio-4), calc(var(--folio-copy) / 2 + 0.2rem - 0.8 * var(--folio-code)));
   line-height: 1.6;
 }
 
 .md-typeset pre > code {
-  padding: var(--folio-4) var(--folio-4);
+  padding: var(--folio-pad) var(--folio-4);
   border-radius: var(--folio-radius);
-  font-size: var(--folio-small);
+  font-size: var(--folio-code);
   white-space: pre;
   overflow-wrap: normal;
+  /* Both properties, so Chromium draws its thin bar, not the native one. */
   scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
 }
 
 .md-typeset .highlight span.filename {
@@ -32,7 +38,7 @@
 
 /* Flush with the right edge and faded on the left, so a long line ends before the button. */
 .md-typeset .md-code__nav {
-  top: 0.4rem;
+  top: calc(var(--folio-pad) + 0.8 * var(--folio-code) - var(--folio-copy) / 2);
   right: 0;
   padding: 0 0.4rem;
   border-radius: 0;
@@ -41,8 +47,8 @@
 }
 
 .md-typeset .md-code__button {
-  width: 1.4rem;
-  height: 1.4rem;
+  width: var(--folio-copy);
+  height: var(--folio-copy);
   padding: 0.3rem;
   border-radius: var(--folio-radius-s);
   color: var(--muted);
@@ -58,8 +64,26 @@
   background: var(--fill);
 }
 
+/* Copied: the icon is a check for a moment. */
+.md-typeset .md-code__button.is-done::after {
+  -webkit-mask-image: var(--folio-check);
+  mask-image: var(--folio-check);
+  animation: folio-pop 180ms var(--folio-ease);
+}
+
+:root {
+  --folio-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+@keyframes folio-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+
 .md-typeset kbd {
-  border-radius: 4px;
+  border-radius: var(--folio-radius-xs);
   box-shadow: none;
   background: var(--fill);
   color: var(--text);
@@ -76,8 +100,14 @@
   box-shadow: none;
 }
 
+/* One fill slides between the tabs; the built-in script measures the chosen one. */
 .js .md-typeset .tabbed-labels::before {
-  display: none;
+  top: 0;
+  bottom: var(--folio-2);
+  height: auto;
+  border-radius: var(--folio-radius-s);
+  background: var(--fill);
+  transition: width 180ms var(--folio-ease), transform 180ms var(--folio-ease);
 }
 
 .md-typeset .tabbed-labels > label {
@@ -110,6 +140,10 @@
   background: var(--fill);
 }
 
+.js .md-typeset .tabbed-set > input:checked ~ .tabbed-labels > label:nth-child(n) {
+  background: none;
+}
+
 .md-typeset .tabbed-content > .tabbed-block > :is(.highlight, pre):first-child,
 .md-typeset .tabbed-content > .tabbed-block > .highlight:first-child > pre {
   margin-top: 0;
@@ -131,28 +165,26 @@
 }
 
 @media screen and (max-width: 44.984375em) {
-  .md-typeset pre > code {
-    font-size: 0.68rem;
+  .md-typeset pre {
+    --folio-code: 0.68rem;
+    --folio-copy: var(--folio-tap);
   }
 
   .md-typeset .tabbed-labels > label {
     display: inline-flex;
     align-items: center;
-    min-height: 2rem;
+    min-height: var(--folio-tap);
   }
 
   .md-typeset .md-code__button {
-    width: 2rem;
-    height: 2rem;
     padding: 0.6rem;
   }
 }
 
 /* Line numbers on the same rows as the code. */
 .md-typeset .highlighttable .linenodiv pre {
-  padding-block: var(--folio-4);
-  font-size: var(--folio-small);
-  line-height: 1.6;
+  padding-block: var(--folio-pad);
+  font-size: var(--folio-code);
 }
 
 .md-typeset .highlighttable .linenodiv a {
@@ -186,13 +218,9 @@
 }
 
 @media screen and (max-width: 44.984375em) {
-  .md-typeset .highlighttable .linenodiv pre {
-    font-size: 0.68rem;
-  }
-
   .md-typeset .tabbed-labels > label {
     justify-content: center;
-    min-width: 2rem;
+    min-width: var(--folio-tap);
   }
 
   /* 40px hit area around the 18px arrow. */

@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.0.2
+
+- Published on PyPI: `uv add --dev zensical-folio`.
+- Appearance panel on the header button, in place of the color scheme toggle: mode, accent,
+  density, text size, text width, animations and reset.
+- `project.extra.folio.appearance` options: `accent`, `density`, `base` and `radius`.
+- Short animations: tabs, "On this page", copy button, pictures, panel, search, menu, mode
+  and page changes.
+- Footer with the site description, documentation and project links, the copyright and
+  "Made with Zensical and Folio", which `extra.generator = false` hides.
+- Previous and next sit at the end of the page content, above the footer's line.
+- Ctrl+K opens the search also with Caps Lock on.
+- Quotes are indented muted text, with no bar down the side.
+- Fixed: the copy button sits on the middle of the first line of code at every density.
+- Fixed: the home terminal's copy button showed over the header. The terminal has no copy
+  button now, since it mixes commands and output.
+- Fixed: a page after a group in the menu looked like part of the group.
+- Fixed: the arrow of folding blocks took the note's color.
+- Fixed: on a phone, "On this page" ran under previous and next on a page with no
+  description.
+- Fixed: tables started left of the text column and ran past its right edge; code
+  scrollbars are thin in Chromium too.
+
 ## 0.0.1
 
 First release.

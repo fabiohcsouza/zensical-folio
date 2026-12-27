@@ -1,7 +1,7 @@
 [project]
 name = "zensical-folio"
-version = "0.0.1"
-description = "A quiet documentation theme for Zensical."
+version = "0.0.2"
+description = "A documentation theme for Zensical, styled after the shadcn docs."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -11,6 +11,10 @@ dependencies = ["zensical>=0.1.8,<0.2"]
 classifiers = [
   "Framework :: MkDocs",
   "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Documentation",
 ]
 

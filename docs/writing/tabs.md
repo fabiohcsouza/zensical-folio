@@ -1,10 +1,10 @@
 ---
-description: Content tabs that switch together across the page.
+description: Content tabs, such as one for each package manager.
 ---
 
 # Content tabs
 
-Tabs with the same label move together, on this page and the next ones.
+Tabs with the same label switch together, on this page and on the others.
 
 ## Install
 

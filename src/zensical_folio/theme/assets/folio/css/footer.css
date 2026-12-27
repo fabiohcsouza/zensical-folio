@@ -1,35 +1,30 @@
-/* Previous and next in full, then the licence line. */
-.folio-footer.md-footer {
-  color: var(--muted);
-  background: none;
-}
+/* Previous and next at the end of the content, then the footer's own columns. */
 
-.folio-footer__inner {
-  max-width: calc(var(--folio-column) + 2 * var(--folio-6));
-  margin-inline: auto;
-  padding: 0 var(--folio-6) var(--folio-6);
-}
-
-.folio-pager {
-  display: flex;
+/* The two cards, in two equal columns; alone, each keeps its own side. */
+.md-typeset .folio-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--folio-3);
+  margin: var(--folio-12) 0 0;
 }
 
-.folio-pager a {
+.md-typeset .folio-pager a {
   display: flex;
   flex-direction: column;
   gap: var(--folio-1);
-  max-width: 48%;
+  justify-self: start;
+  max-width: 100%;
   padding: var(--folio-3) var(--folio-4);
   border-radius: var(--folio-radius);
   font-size: var(--folio-small);
   font-weight: 500;
   color: var(--text);
+  text-decoration: none;
   background: var(--fill);
   transition: background-color 150ms;
 }
 
-.folio-pager span {
+.md-typeset .folio-pager span {
   display: flex;
   align-items: center;
   gap: var(--folio-2);
@@ -37,7 +32,7 @@
   color: var(--muted);
 }
 
-.folio-pager svg {
+.md-typeset .folio-pager svg {
   width: 0.7rem;
   height: 0.7rem;
   fill: none;
@@ -45,44 +40,157 @@
   transition: transform 180ms var(--folio-ease);
 }
 
-.folio-pager__prev:hover svg {
+.md-typeset .folio-pager__prev:hover svg {
   transform: translateX(-3px);
 }
 
-.folio-pager__next:hover svg {
-  transform: translateX(3px);
-}
-
-.folio-pager__next {
+.md-typeset .folio-pager__next {
+  grid-column: 2;
+  justify-self: end;
   align-items: flex-end;
-  margin-left: auto;
   text-align: right;
 }
 
-.folio-copyright {
-  margin: var(--folio-6) 0 0;
-  padding-top: var(--folio-4);
-  border-top: 1px solid var(--line);
-  font-size: 0.6rem;
+.md-typeset .folio-pager__next:hover svg {
+  transform: translateX(3px);
+}
+
+/* The footer: quiet, small muted text, no background block. Its line is the
+   built-in border-top of .md-footer. */
+.folio-footer.md-footer {
+  color: var(--muted);
+  background: none;
+}
+
+.folio-footer__inner {
+  max-width: calc(var(--folio-column) + 2 * var(--folio-gutter));
+  margin-inline: auto;
+  padding: var(--folio-8) var(--folio-gutter) var(--folio-6);
+}
+
+/* Two columns side by side on a phone, three on the text column. */
+.folio-footer__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--folio-8) var(--folio-6);
+}
+
+.folio-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--folio-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.folio-footer__brand :is(img, svg) {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+}
+
+/* The brand mark is a shape; a lucide icon is lines. */
+.folio-footer__brand svg[viewBox]:not([stroke]) {
+  fill: currentcolor;
+}
+
+.folio-footer__brand svg.lucide {
+  fill: none;
+}
+
+.folio-footer__col p {
+  max-width: 24rem;
+  margin: var(--folio-2) 0 0;
+  font-size: var(--folio-small);
+  line-height: 1.6;
+}
+
+.folio-footer__col h3 {
+  margin: 0;
+  font-size: var(--folio-small);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.folio-footer__col ul {
+  margin: var(--folio-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-footer__col li + li {
+  margin-top: var(--folio-1);
+}
+
+.folio-footer__col a {
+  font-size: var(--folio-small);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 150ms;
+}
+
+.folio-footer__col a:hover {
+  color: var(--text);
+}
+
+.folio-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--folio-1) var(--folio-4);
+  margin-top: var(--folio-8);
+}
+
+.folio-footer__bottom p {
+  margin: 0;
+  font-size: var(--folio-small);
+}
+
+.folio-footer__bottom a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 3px;
+  transition: color 150ms;
+}
+
+.folio-footer__bottom a:hover {
+  color: var(--text);
 }
 
 @media screen and (min-width: 64em) {
   .folio-footer__inner {
-    padding-left: calc(13rem + var(--folio-6));
-    max-width: calc(var(--folio-column) + 13rem + 2 * var(--folio-6));
+    padding-left: calc(13rem + var(--folio-gutter));
+    max-width: calc(var(--folio-column) + 13rem + 2 * var(--folio-gutter));
     /* the same centre as the column above */
-    margin-left: max(0px, calc((100% - 13rem - var(--folio-column) - 2 * var(--folio-6)) / 2));
+    margin-left: max(0px, calc((100% - 13rem - var(--folio-column) - 2 * var(--folio-gutter)) / 2));
   }
 }
 
 @media screen and (min-width: 76.25em) {
   .folio-footer__inner {
-    margin-left: max(0px, calc((100% - 26rem - var(--folio-column) - 2 * var(--folio-6)) / 2));
+    margin-left: max(0px, calc((100% - 26rem - var(--folio-column) - 2 * var(--folio-gutter)) / 2));
   }
 }
 
-/* With no pager the footer's own line is enough. */
-.folio-copyright:only-child {
-  margin: 0;
-  border: 0;
+/* Phones: 40px targets. The line is the height; side padding widens short
+   words, pulled back so the text keeps the column's edge. */
+@media screen and (max-width: 44.984375em) {
+  /* Brand on its own line; the link columns share the next, side by side. */
+  .folio-footer__cols > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .folio-footer__brand {
+    min-height: var(--folio-tap);
+  }
+
+  .folio-footer__col li a,
+  .folio-footer__bottom a {
+    display: inline-block;
+    padding-inline: var(--folio-2);
+    margin-inline: calc(-1 * var(--folio-2));
+    line-height: var(--folio-tap);
+  }
 }

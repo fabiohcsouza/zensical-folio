@@ -1,5 +1,5 @@
 ---
-description: Pictures open large on a click, and can differ by color scheme.
+description: Pictures with a caption, or one for each color scheme.
 ---
 
 # Pictures

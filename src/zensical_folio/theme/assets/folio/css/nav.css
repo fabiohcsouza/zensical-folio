@@ -16,7 +16,7 @@
 
 .folio-side:popover-open {
   box-shadow: 0 0 40px #0006;
-  animation: folio-slide 220ms var(--folio-ease);
+  animation: folio-slide 200ms var(--folio-ease);
 }
 
 .folio-side::backdrop {
@@ -45,8 +45,8 @@
 .folio-side__top button {
   display: grid;
   place-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--folio-tap);
+  height: var(--folio-tap);
   color: var(--muted);
   cursor: pointer;
 }
@@ -73,6 +73,11 @@
 
 .folio-nav ul ul ul {
   margin-left: var(--folio-3);
+}
+
+/* A page that follows a group is not part of it. */
+.folio-nav li:has(> ul) + li:has(> a) {
+  margin-top: var(--folio-6);
 }
 
 .folio-group {
@@ -119,7 +124,7 @@
   .folio-nav a {
     display: flex;
     align-items: center;
-    min-height: 2rem;
+    min-height: var(--folio-tap);
   }
 
   .folio-nav__links {
@@ -196,8 +201,32 @@
 }
 
 .folio-contents .md-nav__link--active {
-  color: var(--text);
+  color: var(--accent);
   background: var(--fill);
+}
+
+.folio-contents .folio-marked {
+  position: relative;
+}
+
+.folio-contents .folio-marked::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--w);
+  height: var(--h);
+  border-radius: var(--folio-radius-s);
+  background: var(--fill);
+  opacity: var(--o, 0);
+  translate: var(--x) var(--y);
+  pointer-events: none;
+  transition: translate 180ms var(--folio-ease), width 180ms var(--folio-ease),
+    height 180ms var(--folio-ease), opacity 150ms;
+}
+
+.folio-contents .folio-marked .md-nav__link--active:not(:hover) {
+  background: none;
 }
 
 /* Breadcrumbs. */

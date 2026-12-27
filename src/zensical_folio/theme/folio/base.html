@@ -9,14 +9,18 @@
 {% block styles %}
   {{ super() }}
   <link rel="preload" href="{{ 'assets/folio/fonts/geist-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
-  {% for name in ["tokens", "layout", "header", "nav", "content", "code", "footer", "home", "print"] %}
+  {% for name in ["tokens", "layout", "header", "nav", "content", "code", "footer", "home", "appearance", "print"] %}
     <link rel="stylesheet" href="{{ ('assets/folio/css/' ~ name ~ '.css') | url }}">
   {% endfor %}
 {% endblock %}
 
 {#- Nothing from a third party: no web fonts, no analytics. -#}
 {% block fonts %}{% endblock %}
-{% block analytics %}{% endblock %}
+{#- The empty analytics slot sits right after the built-in storage helpers, which the
+    appearance script needs, and a project's own extrahead does not replace it. -#}
+{% block analytics %}
+  {% include "partials/folio/appearance_head.html" %}
+{% endblock %}
 
 {% block tabs %}{% endblock %}
 
@@ -39,4 +43,5 @@
   {{ super() }}
   <script src="{{ 'assets/folio/js/folio.js' | url }}"></script>
   <script src="{{ 'assets/folio/js/zoom.js' | url }}"></script>
+  <script src="{{ 'assets/folio/js/appearance.js' | url }}"></script>
 {% endblock %}

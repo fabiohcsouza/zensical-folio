@@ -17,7 +17,7 @@ class Greeting:
     name: str = "world"
 
     def __str__(self) -> str:
-        return f"hello, {self.name}"  # 1 line, no surprises
+        return f"hello, {self.name}"  # a comment
 
 
 print(Greeting())
@@ -29,7 +29,7 @@ print(Greeting())
 [project]
 site_name = "My project"
 site_url = "https://example.github.io/my-project/"
-site_description = "A very long description that keeps going, to show that the block scrolls sideways."
+site_description = "A description long enough to pass the edge, so that the block scrolls sideways."
 ```
 
 ## Terminal

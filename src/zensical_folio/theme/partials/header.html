@@ -20,8 +20,8 @@
     {% if config.extra.alternate %}
       {% include "partials/alternate.html" %}
     {% endif %}
+    {% include "partials/folio/appearance.html" %}
     {% if config.theme.palette %}
-      {% include "partials/palette.html" %}
       {% include "partials/javascripts/palette.html" %}
     {% endif %}
   </nav>

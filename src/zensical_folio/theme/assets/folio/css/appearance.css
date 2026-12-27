@@ -1,0 +1,284 @@
+/* The Appearance panel: small titles, one segmented control per row, the chosen
+   segment on --surface with a ring. */
+.folio-look {
+  position: fixed;
+  inset: calc(var(--folio-header) + 0.2rem) 0.4rem auto auto;
+  width: 15.5rem;
+  max-width: calc(100vw - 0.8rem);
+  max-height: calc(100dvh - var(--folio-header) - 0.6rem);
+  margin: 0;
+  padding: 0.6rem;
+  border: 0;
+  border-radius: var(--folio-radius);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 0.55rem;
+  line-height: 1.3;
+  color: var(--text);
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 8px 30px #0003;
+}
+
+.folio-look:popover-open {
+  animation: folio-enter 160ms var(--folio-ease);
+}
+
+@keyframes folio-enter {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.folio-look__group {
+  min-width: 0;
+  margin: 0 0 0.6rem;
+  padding: 0;
+  border: 0;
+}
+
+.folio-look__group legend {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.3rem;
+  width: 100%;
+  margin-bottom: 0.3rem;
+  padding: 0;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.folio-look__hint {
+  font-weight: 400;
+}
+
+/* One track per row: equal segments fill it, whatever their number. */
+.folio-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--folio-radius-s);
+  background: var(--fill);
+}
+
+.folio-seg__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-width: 0;
+  height: 1.4rem;
+  border-radius: max(0px, calc(var(--folio-radius-s) - 2px));
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.folio-seg__item:not(:has(:checked)):hover {
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+
+.folio-seg__item:has(:checked) {
+  background: var(--surface);
+  box-shadow: 0 0 0 1px var(--accent), 0 1px 2px #0002;
+}
+
+.folio-seg__item:has(:focus-visible),
+.folio-switch input:focus-visible,
+.folio-look__reset:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* The radio covers its segment: the whole of it is the target. */
+.folio-seg__item input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.folio-seg__item svg {
+  flex: none;
+  width: 0.65rem;
+  height: 0.65rem;
+}
+
+.folio-seg__item svg.lucide {
+  fill: none;
+  stroke: currentcolor;
+}
+
+/* Accent: a row of round swatches, no track, the chosen one ringed. */
+.folio-seg--accent {
+  gap: 0.2rem;
+  padding: 0;
+  background: none;
+}
+
+.folio-seg--accent .folio-seg__item:not(:has(:checked)):hover {
+  background: none;
+}
+
+.folio-seg--accent .folio-seg__item:hover .folio-dot {
+  transform: scale(1.12);
+}
+
+.folio-dot {
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: box-shadow 150ms, transform 150ms var(--folio-ease);
+}
+
+.folio-seg__item:has(:checked) .folio-dot {
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px var(--text);
+}
+
+.folio-dot--blue { background: #3b82f6; }
+.folio-dot--violet { background: #8b5cf6; }
+.folio-dot--pink { background: #ec4899; }
+.folio-dot--red { background: #ef4444; }
+.folio-dot--orange { background: #f97316; }
+.folio-dot--yellow { background: #eab308; }
+.folio-dot--green { background: #22c55e; }
+
+.folio-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.4rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.folio-switch input {
+  appearance: none;
+  position: relative;
+  width: 1.6rem;
+  height: 0.9rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: pointer;
+}
+
+.folio-switch input::before {
+  content: "";
+  position: absolute;
+  top: 0.1rem;
+  left: 0.1rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 150ms var(--folio-ease);
+}
+
+.folio-switch input:checked {
+  background: var(--accent);
+}
+
+.folio-switch input:checked::before {
+  background: var(--page);
+  transform: translateX(0.7rem);
+}
+
+.folio-look__reset {
+  width: 100%;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius-s);
+  font: inherit;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--fill);
+  cursor: pointer;
+}
+
+/* Phones: 40px targets. The panel spans the window (fixed px, so the eight
+   swatches stay 40px wide also at 125% text) and the font keeps a vw cap. */
+@media screen and (max-width: 44.984375em) {
+  .folio-look {
+    inset-inline: 0.4rem;
+    width: auto;
+    padding: 8px;
+    font-size: min(0.6rem, 3.6vw);
+  }
+
+  .folio-seg--accent {
+    gap: 2px;
+  }
+
+  .folio-seg__item,
+  .folio-switch,
+  .folio-look__reset {
+    height: var(--folio-tap);
+  }
+
+  .folio-switch input {
+    position: relative;
+  }
+}
+
+/* Motion. The panel's switch wins; before the reader uses it, the system's preference. */
+@view-transition {
+  navigation: auto;
+}
+
+/* The header stays put while the page under it fades. */
+.folio-header.md-header {
+  view-transition-name: folio-header;
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 160ms;
+  animation-timing-function: var(--folio-ease);
+}
+
+:root[data-folio-motion="off"],
+:root[data-folio-motion="off"] *,
+:root[data-folio-motion="off"] ::before,
+:root[data-folio-motion="off"] ::after,
+:root[data-folio-motion="off"] ::backdrop {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+:root[data-folio-motion="off"]::view-transition-group(*),
+:root[data-folio-motion="off"]::view-transition-old(*),
+:root[data-folio-motion="off"]::view-transition-new(*) {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-folio-motion="on"]),
+  :root:not([data-folio-motion="on"]) *,
+  :root:not([data-folio-motion="on"]) ::before,
+  :root:not([data-folio-motion="on"]) ::after,
+  :root:not([data-folio-motion="on"]) ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+
+  :root:not([data-folio-motion="on"])::view-transition-group(*),
+  :root:not([data-folio-motion="on"])::view-transition-old(*),
+  :root:not([data-folio-motion="on"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}

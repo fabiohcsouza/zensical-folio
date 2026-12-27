@@ -1,4 +1,4 @@
-/* Fonts, neutral colours, one radius scale, one spacing scale. 1rem = 20px at every width. */
+/* Fonts, colours, one radius scale, one spacing scale. 1rem = 20px at 100% text size. */
 @font-face {
   font-family: "Geist";
   font-weight: 100 900;
@@ -13,29 +13,83 @@
   src: url("../fonts/geist-mono-wght-normal.woff2") format("woff2");
 }
 
+/* --folio-d (density) and --folio-scale (text size) are unset at their normal values. */
 :root {
   --md-text-font: "Geist";
   --md-code-font: "Geist Mono";
   --folio-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --folio-radius-xs: 4px;
   --folio-radius-s: 6px;
   --folio-radius: 10px;
-  --folio-1: 0.2rem; /* 4px */
-  --folio-2: 0.4rem;
-  --folio-3: 0.6rem;
-  --folio-4: 0.8rem;
-  --folio-6: 1.2rem;
-  --folio-8: 1.6rem;
-  --folio-12: 2.4rem;
+  --folio-1: calc(0.2rem * var(--folio-d, 1)); /* 4px */
+  --folio-2: calc(0.4rem * var(--folio-d, 1));
+  --folio-3: calc(0.6rem * var(--folio-d, 1));
+  --folio-4: calc(0.8rem * var(--folio-d, 1));
+  --folio-6: calc(1.2rem * var(--folio-d, 1));
+  --folio-8: calc(1.6rem * var(--folio-d, 1));
+  --folio-12: calc(2.4rem * var(--folio-d, 1));
+  --folio-control: 1.6rem; /* header buttons and their like */
+  --folio-tap: max(2rem, 40px); /* phones */
   --folio-header: 2.6rem;
   --folio-column: 34rem;
+  --folio-gutter: 1.2rem; /* the column's side edges, the same at every density */
   --folio-small: 0.65rem;
 }
 
 html,
 html:root {
-  font-size: 125%;
+  font-size: calc(125% * var(--folio-scale, 1));
 }
 
+/* What the reader chooses (attribute) or the project sets (meta, also without
+   JavaScript). The attribute is the more specific of the two. */
+:root:where(:has(meta[content~="density-compact"])),
+:root[data-folio-density="compact"] {
+  --folio-d: 0.65;
+  --folio-control: 1.4rem;
+}
+
+:root[data-folio-density="normal"] {
+  --folio-d: initial;
+  --folio-control: 1.6rem;
+}
+
+:root:where(:has(meta[content~="density-large"])),
+:root[data-folio-density="large"] {
+  --folio-d: 1.4;
+  --folio-control: 1.85rem;
+}
+
+:root[data-folio-text="90"] { --folio-scale: 0.9; }
+:root[data-folio-text="110"] { --folio-scale: 1.1; }
+:root[data-folio-text="125"] { --folio-scale: 1.25; }
+:root[data-folio-width="wide"] { --folio-column: 52rem; }
+
+/* Radius: shadcn's rem values, at 16px a rem. */
+:root:where(:has(meta[content~="radius-0"])) { --folio-radius: 0px; --folio-radius-s: 0px; --folio-radius-xs: 0px; }
+:root:where(:has(meta[content~="radius-300"])) { --folio-radius: 4.8px; --folio-radius-s: 3px; --folio-radius-xs: 2px; }
+:root:where(:has(meta[content~="radius-500"])) { --folio-radius: 8px; --folio-radius-s: 4.8px; --folio-radius-xs: 3.2px; }
+:root:where(:has(meta[content~="radius-750"])) { --folio-radius: 12px; --folio-radius-s: 7.2px; --folio-radius-xs: 4.8px; }
+:root:where(:has(meta[content~="radius-1000"])) { --folio-radius: 16px; --folio-radius-s: 9.6px; --folio-radius-xs: 6.4px; }
+
+/* Accent: --al in light, --ad in dark. Unset (default) leaves the neutral look. */
+:root:where(:has(meta[content~="accent-blue"])),
+:root[data-folio-accent="blue"] { --al: #1d4ed8; --ad: #60a5fa; }
+:root:where(:has(meta[content~="accent-violet"])),
+:root[data-folio-accent="violet"] { --al: #6d28d9; --ad: #a78bfa; }
+:root:where(:has(meta[content~="accent-pink"])),
+:root[data-folio-accent="pink"] { --al: #be185d; --ad: #f472b6; }
+:root:where(:has(meta[content~="accent-red"])),
+:root[data-folio-accent="red"] { --al: #b91c1c; --ad: #f87171; }
+:root:where(:has(meta[content~="accent-orange"])),
+:root[data-folio-accent="orange"] { --al: #b23c08; --ad: #fb923c; }
+:root:where(:has(meta[content~="accent-yellow"])),
+:root[data-folio-accent="yellow"] { --al: #854d0e; --ad: #facc15; }
+:root:where(:has(meta[content~="accent-green"])),
+:root[data-folio-accent="green"] { --al: #166534; --ad: #4ade80; }
+:root[data-folio-accent="default"] { --al: initial; --ad: initial; }
+
+/* Base: neutral. */
 [data-md-color-scheme] {
   --page: #fafafa;
   --surface: #fff;
@@ -44,7 +98,9 @@ html:root {
   --text: #171717;
   --muted: #5c5c5c;
   --line: #00000014;
-  --focus: #1d63c9;
+  --accent: var(--al, var(--text));
+  --accent-line: var(--al, #8888);
+  --focus: var(--al, #1d63c9);
   --hl-keyword: #8e3a9d;
   --hl-string: #17693a;
   --hl-number: #9a4d00;
@@ -61,13 +117,89 @@ html:root {
   --text: #ededed;
   --muted: #a1a1a1;
   --line: #ffffff17;
-  --focus: #60a5fa;
+  --accent: var(--ad, var(--text));
+  --accent-line: var(--ad, #8888);
+  --focus: var(--ad, #60a5fa);
   --hl-keyword: #d7a6e8;
   --hl-string: #8fd6a4;
   --hl-number: #f0b878;
   --hl-function: #8cbcf7;
   --hl-comment: #929292;
   color-scheme: dark;
+}
+
+/* The other bases, the project's choice only. :where() keeps the weight of the
+   neutral rules, so a project's own variables still win. */
+:where(:root:has(meta[content~="base-zinc"])) [data-md-color-scheme] {
+  --page: #fafafa;
+  --surface: #fff;
+  --solid: #f4f4f5;
+  --text: #18181b;
+  --muted: #52525b;
+  --line: #09090b17;
+}
+
+:where(:root:has(meta[content~="base-zinc"])) [data-md-color-scheme="slate"] {
+  --page: #09090b;
+  --surface: #18181b;
+  --solid: #18181b;
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --line: #ffffff17;
+}
+
+:where(:root:has(meta[content~="base-slate"])) [data-md-color-scheme] {
+  --page: #f8fafc;
+  --surface: #fff;
+  --solid: #f1f5f9;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #0f172a17;
+}
+
+:where(:root:has(meta[content~="base-slate"])) [data-md-color-scheme="slate"] {
+  --page: #020617;
+  --surface: #0f172a;
+  --solid: #0f172a;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --line: #94a3b826;
+}
+
+:where(:root:has(meta[content~="base-stone"])) [data-md-color-scheme] {
+  --page: #fafaf9;
+  --surface: #fff;
+  --solid: #f5f5f4;
+  --text: #1c1917;
+  --muted: #57534e;
+  --line: #1c191717;
+}
+
+:where(:root:has(meta[content~="base-stone"])) [data-md-color-scheme="slate"] {
+  --page: #0c0a09;
+  --surface: #1c1917;
+  --solid: #1c1917;
+  --text: #f5f5f4;
+  --muted: #a8a29e;
+  --line: #ffffff17;
+}
+
+:where(:root:has(meta[content~="base-gray"])) [data-md-color-scheme] {
+  --page: #f9fafb;
+  --surface: #fff;
+  --solid: #f3f4f6;
+  --text: #111827;
+  --muted: #4b5563;
+  --line: #11182717;
+}
+
+:where(:root:has(meta[content~="base-gray"])) [data-md-color-scheme="slate"] {
+  --page: #030712;
+  --surface: #111827;
+  --solid: #111827;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --line: #9ca3af26;
 }
 
 [data-md-color-scheme][data-md-color-primary] {

@@ -1,5 +1,5 @@
 ---
-description: Thin rows, and a wide table that scrolls by itself.
+description: A wide table scrolls sideways.
 ---
 
 # Tables
@@ -10,7 +10,7 @@ description: Thin rows, and a wide table that scrolls by itself.
 | BYE     | End a call               | `200 OK` |
 | OPTIONS | Ask what the peer allows | `200 OK` |
 
-## A wide one
+## Wide table
 
 | Option      | Type     | Default   | Environment variable | Since   | What it does                                  |
 | ----------- | -------- | --------- | -------------------- | ------- | --------------------------------------------- |

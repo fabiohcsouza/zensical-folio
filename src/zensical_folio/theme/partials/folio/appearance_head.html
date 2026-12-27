@@ -1,0 +1,77 @@
+{#- The project's defaults and the reader's choices, on <html> before the first paint.
+    An unknown value is left out, which means the default. The meta tag also serves
+    readers without JavaScript (see tokens.css). -#}
+{% set look = (config.extra.folio or {}).appearance or {} %}
+<meta name="folio-appearance" content="
+  {%- if look.accent in ["blue", "violet", "pink", "red", "orange", "yellow", "green"] %}accent-{{ look.accent }} {% endif %}
+  {%- if look.density in ["compact", "large"] %}density-{{ look.density }} {% endif %}
+  {%- if look.base in ["zinc", "slate", "stone", "gray"] %}base-{{ look.base }} {% endif %}
+  {%- if look.radius in [0, 0.3, 0.5, 0.625, 0.75, 1] %}radius-{{ (look.radius * 1000) | int }}{% endif %}">
+<script>
+window.folioLook = (() => {
+  const root = document.documentElement;
+  const values = {
+    accent: ['default', 'blue', 'violet', 'pink', 'red', 'orange', 'yellow', 'green'],
+    density: ['compact', 'normal', 'large'],
+    text: ['90', '100', '110', '125'],
+    width: ['normal', 'wide'],
+    motion: ['on', 'off'], // no default: the system's preference until the reader chooses
+  };
+  const defaults = { accent: 'default', density: 'normal', text: '100', width: 'normal' };
+  for (const token of document.querySelector('meta[name=folio-appearance]').content.split(' ')) {
+    const [key, value] = token.split('-');
+    if (key in defaults) defaults[key] = value;
+  }
+  let chosen = {};
+  // Storage may be blocked or hold anything: keep only the values listed above.
+  try {
+    const saved = __md_get('__folio');
+    for (const key in values) if (values[key].includes(saved?.[key])) chosen[key] = saved[key];
+  } catch {}
+  // The built-in scripts stop on a broken colour scheme entry: drop it.
+  try {
+    const palette = __md_get('__palette');
+    if (palette && !(Number.isInteger(palette.index) && typeof palette.color?.media === 'string')) throw 0;
+  } catch {
+    try { localStorage.removeItem(__md_scope.pathname + '.__palette'); } catch {}
+  }
+
+  // The built-in stylesheet stops every transition under reduced motion, with !important:
+  // switch that one rule off while the reader asks for animations.
+  const lifted = [];
+  const lift = () => {
+    if (chosen.motion !== 'on') {
+      while (lifted.length) lifted.pop().media.mediaText = '(prefers-reduced-motion)';
+      return;
+    }
+    for (const sheet of document.styleSheets) {
+      try {
+        for (const rule of sheet.cssRules) {
+          if (rule.media?.mediaText !== '(prefers-reduced-motion)') continue;
+          rule.media.mediaText = 'not all';
+          lifted.push(rule);
+        }
+      } catch {} // a stylesheet from another server cannot be read
+    }
+  };
+  const apply = () => {
+    lift();
+    for (const key in values) {
+      const value = chosen[key] ?? defaults[key];
+      if (value) root.setAttribute(`data-folio-${key}`, value);
+      else root.removeAttribute(`data-folio-${key}`);
+    }
+  };
+  const save = () => {
+    apply();
+    try { __md_set('__folio', chosen); } catch {}
+  };
+  apply();
+  return {
+    get: (key) => chosen[key] ?? defaults[key],
+    set: (key, value) => { chosen[key] = value; save(); },
+    reset: () => { chosen = {}; save(); },
+    moves: () => chosen.motion ? chosen.motion === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches,
+  };
+})();
+</script>

@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 import zensical_folio
 
 THEME = Path(zensical_folio.theme.__file__).parent
@@ -44,9 +46,9 @@ graph TD; a --> b
 """
 
 
-def build(root: Path) -> Path:
+def build(root: Path, extra: str = "") -> Path:
     (root / "docs").mkdir()
-    (root / "zensical.toml").write_text(CONFIG, encoding="utf-8")
+    (root / "zensical.toml").write_text(CONFIG + extra, encoding="utf-8")
     partial = root / "overrides" / "partials" / "folio" / "facts.html"
     partial.parent.mkdir(parents=True)
     partial.write_text('{% set facts = {"stars": "1.2k"} %}', encoding="utf-8")
@@ -74,6 +76,10 @@ def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Pat
     assert 'href="https://github.com/example/check"' in page
     assert 'href="https://pypi.org/project/check/"' in page
     assert "1.2k" in page
+    # The footer's project column, and its attribution (generator is not false here).
+    assert 'href="https://github.com/example/check/releases"' in page
+    assert 'href="https://github.com/example/check/issues"' in page
+    assert "Made with" in page
     # The next page of the menu is another site: no prefetch, no pager entry.
     assert 'rel="next" href="http' not in page
     assert "folio-pager__next" not in page
@@ -82,3 +88,32 @@ def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Pat
     for file in ours:
         found = FETCHED.search(file.read_text(encoding="utf-8"))
         assert not found, f"{file}: {found.group()}"
+
+
+def test_generator_false_hides_the_made_with_line(tmp_path: Path) -> None:
+    site = build(tmp_path, "\n[project.extra]\ngenerator = false\n")
+    page = (site / "index.html").read_text(encoding="utf-8")
+    assert "Made with" not in page
+    # The rest of the footer stays.
+    assert 'href="https://github.com/example/check/releases"' in page
+
+
+@pytest.mark.parametrize(
+    ("options", "expected"),
+    [
+        ('accent = "violet"\ndensity = "compact"\nbase = "slate"\nradius = 0',
+         "accent-violet density-compact base-slate radius-0"),
+        ('accent = "green"\ndensity = "large"\nbase = "gray"\nradius = 0.625',
+         "accent-green density-large base-gray radius-625"),
+        ('accent = "teal"\ndensity = 3\nbase = "Slate"\nradius = 0.42', ""),
+    ],
+)  # fmt: skip
+def test_appearance_options_reach_the_page_and_unknown_ones_are_dropped(
+    tmp_path: Path, options: str, expected: str
+) -> None:
+    site = build(tmp_path, f"\n[project.extra.folio.appearance]\n{options}\n")
+    page = (site / "index.html").read_text(encoding="utf-8")
+    found = re.search(r'<meta name="folio-appearance" content="([^"]*)"', page)
+    assert found
+    assert found.group(1).strip() == expected
+    assert 'id="folio-look"' in page

@@ -3,7 +3,15 @@
 Organisation after the uv docs, look after the shadcn docs. Values live in
 `src/zensical_folio/theme/assets/folio/css/tokens.css`; this file says how to use them.
 
-- Neutral greys only. Color is for code, focus and note icons.
+- Neutral greys, plus one optional accent. Without one, color is for code, focus and note icons.
+- The accent goes on the primary button, link underline and hover, focus ring, the current
+  item of "On this page" and the panel's chosen button and switch. Nothing else.
+- Each accent has a light and a dark value. `tests/test_contrast.py` keeps every accent and
+  base readable.
+- Density changes space, never text size. Phones keep 40px targets.
+- Motion takes 120 to 200ms with `--folio-ease`, transform and opacity where possible. It
+  stops with the Animations switch, or with reduced motion until the reader uses it. No
+  scroll reveal, glow, gradients or 3D.
 - Selection is a neutral fill (`--fill`). No side borders, decorative or colored.
 - Lines (`--line`) separate the header and table rows; blocks are told apart by `--solid`.
 - Geist for text, Geist Mono for code, both served by the site.

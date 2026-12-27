@@ -1,11 +1,10 @@
 ---
-description: A page for one component, with a preview and the code behind it, in plain Markdown.
+description: The preview and the code of a component, in tabs.
 ---
 
 # Component page
 
-Two tabs, `Preview` and `Code`, are enough. A preview is a picture or a text block; the code
-tab holds the source. Switching one pair switches the other pairs on the page.
+The preview is a picture or a text block. Tabs with the same label switch together.
 
 ## Progress bar
 

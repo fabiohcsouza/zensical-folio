@@ -28,18 +28,14 @@ body input:focus-visible + label {
   grid-column: 1;
   grid-row: 1;
   width: 100%;
-  max-width: calc(var(--folio-column) + 2 * var(--folio-6));
+  max-width: calc(var(--folio-column) + 2 * var(--folio-gutter));
   min-width: 0;
   margin-inline: auto;
-  padding: var(--folio-8) var(--folio-6) var(--folio-6);
+  padding: var(--folio-8) var(--folio-gutter) var(--folio-6);
 }
 
 .folio-toc {
   display: none;
-}
-
-.folio-footer__inner {
-  grid-column: 1;
 }
 
 @media screen and (min-width: 64em) {
@@ -83,24 +79,5 @@ body input:focus-visible + label {
 
   .md-main__inner:has(> .folio-side--off) .folio-main {
     grid-column: 2;
-  }
-}
-
-@view-transition {
-  navigation: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
-  *,
-  ::before,
-  ::after,
-  ::backdrop {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
   }
 }

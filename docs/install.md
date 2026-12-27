@@ -1,28 +1,28 @@
 ---
-description: Add the package to your project and name the theme.
+description: Add the package and set the theme.
 ---
 
 # Install
 
-Folio needs Python 3.11 or newer. It installs Zensical with it.
+Needs Python 3.11 or newer. Zensical is installed with it.
 
 ## Add the package
 
 === "uv"
 
     ```bash
-    uv add --dev "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"
+    uv add --dev zensical-folio
     ```
 
 === "pip"
 
     ```bash
-    pip install "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"
+    pip install zensical-folio
     ```
 
-## Name the theme
+## Set the theme
 
-A `zensical.toml` at the root of the project is enough:
+In `zensical.toml`, at the root of the project:
 
 ```toml title="zensical.toml"
 [project]
@@ -52,7 +52,7 @@ language = "en"
 
 !!! tip "Leave `features` and `markdown_extensions` out"
 
-    Folio and Zensical have defaults for both. Setting either one replaces the whole default list.
+    Setting either one replaces its whole default list.
 
 ## A second language
 

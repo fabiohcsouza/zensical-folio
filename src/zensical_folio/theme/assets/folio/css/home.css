@@ -53,7 +53,7 @@
 .folio-button {
   display: inline-flex;
   align-items: center;
-  min-height: 1.7rem;
+  min-height: calc(var(--folio-control) + 0.1rem);
   padding: 0 var(--folio-4);
   border-radius: var(--folio-radius-s);
   font-size: var(--folio-small);
@@ -73,7 +73,7 @@
 
 .folio-button--primary {
   color: var(--page);
-  background: var(--text);
+  background: var(--accent);
 }
 
 .folio-button--primary:focus,
@@ -308,7 +308,7 @@
 .md-main:has(.folio-home) + .md-footer .folio-footer__inner {
   max-width: 56rem;
   margin-inline: auto;
-  padding-left: var(--folio-6);
+  padding: var(--folio-8) var(--folio-6) var(--folio-6);
 }
 
 @media screen and (min-width: 60em) {
@@ -325,16 +325,16 @@
   .folio-button,
   .folio-commands label,
   .folio-command button {
-    min-height: 2rem;
+    min-height: var(--folio-tap);
   }
 
   .folio-command button {
-    width: 2rem;
+    width: var(--folio-tap);
   }
 
   .folio-commands label {
     justify-content: center;
-    min-width: 2rem;
+    min-width: var(--folio-tap);
   }
 }
 

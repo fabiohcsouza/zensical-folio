@@ -1,5 +1,5 @@
 ---
-description: A GitHub Pages workflow that keeps the numbers in the header up to date.
+description: A workflow for GitHub Pages.
 ---
 
 # Publish

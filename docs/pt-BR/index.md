@@ -1,6 +1,6 @@
 ---
 title: Folio
-description: Um tema de documentação discreto para o Zensical, o mesmo para vários projetos.
+description: Um tema de documentação para o Zensical, no estilo das docs do shadcn.
 template: home.html
 home:
   buttons:
@@ -14,15 +14,15 @@ home:
     - "$ uv run zensical serve"
   highlights:
     - icon: lucide/panel-left
-      title: Fácil de achar
-      text: Menu em grupos, caminho da página, lista de títulos e anterior e próximo.
+      title: Navegação
+      text: Menu em grupos, caminho da página, lista de títulos, anterior e próxima.
     - icon: lucide/sun-moon
-      title: Claro, escuro ou do sistema
-      text: Cinzas neutros nos dois, com contraste para ler por horas.
+      title: Aparência
+      text: Claro, escuro ou do sistema, sete cores de destaque, densidade e tamanho do texto.
     - icon: lucide/shield-check
-      title: Nada de terceiros
-      text: Fontes, scripts e ícones saem do próprio site.
+      title: Sem terceiros
+      text: Fontes, scripts e ícones ficam no próprio site.
   install:
-    - { label: uv, command: 'uv add --dev "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"' }
-    - { label: pip, command: 'pip install "zensical-folio @ git+https://github.com/fabiohcsouza/zensical-folio@v0.0.1"' }
+    - { label: uv, command: 'uv add --dev zensical-folio' }
+    - { label: pip, command: 'pip install zensical-folio' }
 ---

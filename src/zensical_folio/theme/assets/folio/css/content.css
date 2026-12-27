@@ -16,6 +16,38 @@
   overflow-wrap: break-word;
 }
 
+/* Density: the rhythm between blocks and lines. Normal keeps the built-in values, so
+   these rules match only when the reader or the project asks for another. */
+:root:where([data-folio-density="compact"], :not([data-folio-density]):has(meta[content~="density-compact"])) {
+  --folio-leading: 1.55;
+}
+
+:root:where([data-folio-density="large"], :not([data-folio-density]):has(meta[content~="density-large"])) {
+  --folio-leading: 1.8;
+}
+
+.md-typeset {
+  line-height: var(--folio-leading, 1.7);
+}
+
+:root:where([data-folio-density="compact"], [data-folio-density="large"], :not([data-folio-density]):has(meta[content*="density-"])) {
+  .md-typeset :is(p:not(.folio-lead), ul, ol, dl, pre, blockquote) {
+    margin-block: calc(1em * var(--folio-d));
+  }
+
+  .md-typeset :is(ul, ol) li {
+    margin-bottom: calc(0.5em * var(--folio-d));
+  }
+
+  .md-typeset li :is(p, ul, ol, blockquote) {
+    margin-block: calc(0.5em * var(--folio-d));
+  }
+
+  .md-typeset li:last-child {
+    margin-bottom: 0;
+  }
+}
+
 .md-typeset h1 {
   margin: 0 0 var(--folio-2);
   font-size: 1.35rem;
@@ -60,13 +92,13 @@
 
 .md-typeset a {
   text-decoration: underline;
-  text-decoration-color: #8888;
+  text-decoration-color: var(--accent-line);
   text-underline-offset: 3px;
   transition: text-decoration-color 150ms;
 }
 
 .md-typeset a:hover {
-  color: var(--text);
+  color: var(--accent);
   text-decoration-color: currentcolor;
 }
 
@@ -113,6 +145,8 @@
 
 /* "On this page", folded under the title where there is no room at the right. */
 .md-typeset .folio-onpage {
+  /* Without a lead paragraph it would run under previous and next. */
+  clear: right;
   display: block;
   margin: 0 0 var(--folio-6);
   padding: 0;
@@ -164,7 +198,12 @@
   }
 }
 
-/* Tables: thin rows, no box. A wide one scrolls inside itself. */
+/* Tables: thin rows, no box. A wide one scrolls inside itself. The wrapper the
+   built-in script adds keeps the column's edges: no negative margin. */
+.md-typeset .md-typeset__scrollwrap {
+  margin-inline: 0;
+}
+
 .md-typeset table:not([class]) {
   display: block;
   max-width: 100%;
@@ -173,6 +212,7 @@
   border-radius: 0;
   box-shadow: none;
   font-size: var(--folio-small);
+  scrollbar-width: thin;
 }
 
 .md-typeset .md-typeset__table {
@@ -245,6 +285,7 @@
 [data-md-color-scheme] .md-typeset details:not(.folio-onpage) > summary::after {
   top: var(--folio-3);
   right: var(--folio-3);
+  background-color: var(--muted);
 }
 
 .md-typeset .admonition > :last-child,
@@ -325,8 +366,8 @@ html:has(.zoom[open]) {
   position: fixed;
   display: grid;
   place-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--folio-tap);
+  height: var(--folio-tap);
   padding: 0;
   border: 0;
   border-radius: var(--folio-radius-s);
@@ -393,16 +434,6 @@ html:has(.zoom[open]) {
   word-break: normal;
 }
 
-@media screen and (max-width: 44.9375em) {
-  .md-typeset .md-typeset__scrollwrap {
-    margin-inline: 0;
-  }
-
-  .md-typeset .md-typeset__table {
-    padding: 0;
-  }
-}
-
 .md-typeset details.folio-onpage > summary,
 .md-typeset details.folio-onpage:not([open]) > summary {
   margin: 0;
@@ -413,24 +444,22 @@ html:has(.zoom[open]) {
   min-width: 9rem;
 }
 
-.md-typeset pre > code {
-  scrollbar-width: thin;
+/* A quote is indented muted text, with no bar. `[dir]` outranks the built-in border. */
+[dir] .md-typeset blockquote {
+  padding-inline: var(--folio-4);
+  border: 0;
+  color: var(--muted);
 }
 
 @media screen and (max-width: 44.9375em) {
   .md-typeset .folio-step a {
-    width: 2rem;
-    height: 2rem;
+    width: var(--folio-tap);
+    height: var(--folio-tap);
   }
 
   .md-typeset .folio-onpage summary {
-    min-height: 2rem;
+    min-height: var(--folio-tap);
     padding-block: 0.55rem;
-  }
-
-  .md-typeset .md-code__button {
-    width: 2rem;
-    height: 2rem;
   }
 
   .md-typeset .md-code__button::after {
@@ -481,8 +510,8 @@ html:has(.zoom[open]) {
   .md-typeset .headerlink::after {
     top: 50%;
     left: 50%;
-    width: 2rem;
-    height: 2rem;
+    width: var(--folio-tap);
+    height: var(--folio-tap);
     transform: translate(-50%, -50%);
   }
 

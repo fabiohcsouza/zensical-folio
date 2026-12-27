@@ -1,24 +1,23 @@
 ---
-description: Headings, paragraphs, lists, links and the small marks.
+description: Headings, paragraphs, lists, quotes and footnotes.
 ---
 
 # Headings and text
 
-A paragraph is plain Markdown. It can hold **strong words**, *emphasis*, `inline code`,
-a [link to another page](code.md), ~~struck text~~ and ==marked text==. Press ++ctrl+k++ to
-search.
+A paragraph with **bold**, *italic*, `inline code`, a [link to another page](code.md),
+~~struck text~~ and ==marked text==. Press ++ctrl+k++ to search.
 
 ## Second level
 
-Second level headings start a part of the page and show in the list at the right.
+Listed under "On this page".
 
 ### Third level
 
-Third level headings are indented in that list.
+Listed too, one step in.
 
 #### Fourth level
 
-Fourth level headings stay out of the way.
+Listed too, two steps in.
 
 ## Lists
 
@@ -35,7 +34,7 @@ Fourth level headings stay out of the way.
 
 ## Quotes and definitions
 
-> A quote keeps the words of someone else apart from yours.
+> A quote is indented and muted.
 
 Folio
 :   A sheet folded once, and a book made of such sheets.
@@ -45,10 +44,10 @@ Theme
 
 ## Footnotes
 
-A claim can carry a note.[^1]
+A sentence with a footnote.[^1]
 
-[^1]: The note sits at the end of the page.
+[^1]: The footnote, at the end of the page.
 
 ---
 
-A thin line separates two subjects.
+Text after a horizontal line.

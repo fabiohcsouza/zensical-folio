@@ -1,5 +1,5 @@
 ---
-description: The few options Folio adds, and the Zensical settings it reads.
+description: Folio's options and the Zensical settings it uses.
 ---
 
 # Configure
@@ -22,15 +22,43 @@ links = [
 | `extra.folio.github` | `owner/repo`: the GitHub icon, with release, stars and forks.        |
 | `extra.folio.pypi`   | Package name: the PyPI icon.                                        |
 
-Keep header links to three or four. On narrow windows they move into the menu.
+On a narrow window the header links move into the menu. On a phone the icons do too.
 
-Without an option, its icon is not drawn. On a phone both icons are in the menu.
+## Appearance
+
+The header button opens the Appearance panel. The reader's choices are saved in their browser,
+one set per site.
+
+| Setting    | Values                                                             | Project default | Reader |
+| ---------- | ------------------------------------------------------------------ | --------------- | ------ |
+| Mode       | system, light, dark                                                | no              | yes    |
+| Accent     | `default`, `blue`, `violet`, `pink`, `red`, `orange`, `yellow`, `green` | `accent`   | yes    |
+| Density    | `compact`, `normal`, `large`                                       | `density`       | yes    |
+| Text size  | 90, 100, 110, 125%                                                 | no              | yes    |
+| Text width | normal, wide                                                       | no              | yes    |
+| Animations | on, off                                                            | no              | yes    |
+| Base color | `neutral`, `zinc`, `slate`, `stone`, `gray`                        | `base`          | no     |
+| Radius     | `0`, `0.3`, `0.5`, `0.625`, `0.75`, `1` (rem, as in shadcn)         | `radius`        | no     |
+
+```toml title="zensical.toml"
+[project.extra.folio.appearance]
+accent = "violet"
+density = "compact"
+base = "slate"
+radius = 0.5
+```
+
+The defaults are accent `default`, density `normal`, base `neutral` and radius `0.625`. They
+also replace an unknown value.
+
+Density changes the spacing, not the text size. Animations follow the system's reduced
+motion setting until the reader uses the switch. Without JavaScript the button is hidden and
+the project's defaults apply.
 
 ## Release, stars and forks
 
-The numbers beside the GitHub icon are read when the site is built, so a visitor's browser
-never calls GitHub. Give the project a folder for overrides and run the command before the
-build:
+The numbers beside the GitHub icon are read when the site is built, not by the reader's
+browser. Set a folder for overrides and run the command before the build:
 
 ```toml title="zensical.toml"
 [project.theme]
@@ -44,12 +72,13 @@ uv run python -m zensical_folio.facts            # or: ... facts zensical.toml z
 uv run zensical build --strict
 ```
 
-It writes `overrides/partials/folio/facts.html`, which takes the place of the empty file in
-the theme. Add it to `.gitignore`. `GITHUB_TOKEN` is used when set, which raises GitHub's
-rate limit. With no network or no release the command warns, ends with success and the
-header shows what it has. A zero is left out.
+It writes `overrides/partials/folio/facts.html`. Add that file to `.gitignore`. Set
+`GITHUB_TOKEN` to raise GitHub's rate limit.
 
-See [Publish](publish.md) for the workflow.
+When something cannot be read, the command warns, exits with success and the header shows
+the rest. Zeros are left out.
+
+[Publish](publish.md) has the workflow.
 
 ## Zensical settings
 
@@ -63,6 +92,10 @@ See [Publish](publish.md) for the workflow.
 | `copyright`          | Line at the foot of every page.                           |
 | `extra.alternate`    | Language switch.                                          |
 | `extra_css`          | Your own styles, loaded after the theme's.                |
+
+The footer is built from these settings and `extra.folio`: `site_description` under the site
+name, `links` in a Documentation column, `github` and `pypi` in a Project column.
+`extra.generator = false` hides the "Made with Zensical and Folio" phrase beside the copyright.
 
 ## Page settings
 
@@ -78,7 +111,8 @@ hide:
 ---
 ```
 
-`hide` takes away the list of headings, the menu or the breadcrumbs from that page.
+`hide` removes the list of headings (`toc`), the menu (`navigation`) or the breadcrumbs
+(`path`) from that page.
 
 ## Colors
 
@@ -90,11 +124,13 @@ Override a variable in a file listed in `extra_css`:
 }
 ```
 
-The variables are `--page`, `--surface`, `--solid`, `--fill`, `--text`, `--muted`, `--line`
-and `--focus`.
+The variables are `--page`, `--surface`, `--solid`, `--fill`, `--text`, `--muted`, `--line`,
+`--accent`, `--accent-line` and `--focus`. The last three follow the accent. If you set
+one here, the reader's accent no longer changes it.
 
 ## Third parties
 
-Folio loads no web font, script or analytics from another server, and `repo_url` does not
-ask GitHub for stars. Mermaid diagrams are left as code, because the built-in script fetches
-Mermaid from a public CDN. Draw the diagram as an SVG and add it as a [picture](writing/pictures.md).
+Folio loads nothing from other servers, and `repo_url` does not ask GitHub for stars.
+
+Mermaid diagrams stay as code, because the built-in script loads Mermaid from a CDN. Use an
+SVG [picture](writing/pictures.md) instead.
