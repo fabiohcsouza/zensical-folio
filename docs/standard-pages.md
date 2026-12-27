@@ -4,6 +4,8 @@ description: The minimum pages of a library site, with their names.
 
 # Pages a library needs
 
+Each one has a model under [Examples](examples/install.md).
+
 ## Required
 
 | File                 | Nav group   | What it holds                                                |
@@ -47,3 +49,54 @@ Then add `{ "Changelog" = "changelog.md" }` to `nav`.
 - An example of the theme's Markdown has ["Preview" and "Code" tabs](writing/tabs.md).
 - Diagrams are Mermaid, drawn with [your own copy](writing/diagrams.md).
 - Nothing is loaded from third parties.
+
+## Navbar
+
+```toml
+[project.extra.folio]
+github = "owner/name"   # the GitHub icon in the header
+pypi = "name"           # the package icon in the header
+links = [
+  { name = "Docs", href = "install/" },
+  { name = "Components", href = "components/" },   # only when there are components
+  { name = "API", href = "api/" },
+]
+```
+
+GitHub and PyPI are icons, never a text entry in `links` or `nav`.
+
+## Menu
+
+Groups in this order, leaving out what the library does not have:
+
+```toml
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = [
+    { "Install" = "install.md" },
+    { "Getting started" = "getting-started.md" },
+    { "Troubleshooting" = "troubleshooting.md" },
+  ] },
+  { "Guides" = [{ "One task" = "guides/one-task.md" }] },
+  { "Components" = [{ "All components" = "components/index.md" }] },
+  { "Reference" = [{ "API" = "api.md" }, { "Command line" = "cli.md" }] },
+  { "Project" = [
+    { "Changelog" = "changelog.md" },
+    { "About" = "about.md" },
+  ] },
+]
+```
+
+## Home buttons
+
+Get started first, then the API, then GitHub with its icon:
+
+```yaml
+home:
+  buttons:
+    - { label: Get started, href: getting-started/, icon: lucide/rocket }
+    - { label: API, href: api/, icon: lucide/code }
+    - { label: GitHub, href: "https://github.com/owner/name", icon: fontawesome/brands/github }
+```
+
+The `icon` key needs the next release of the theme.
