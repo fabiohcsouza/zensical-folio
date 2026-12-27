@@ -1,4 +1,4 @@
-{% set media = home.pictures or home.picture or home.terminal %}
+{% set media = home.pictures or home.picture or home.terminal or code %}
 <section class="folio-hero{% if media %} folio-hero--media{% endif %}">
   <div class="folio-hero__text">
     <h1>{{ home.name or config.site_name }}</h1>
@@ -15,6 +15,9 @@
     {#- Prompts and output are not for pasting: no-copy keeps the built-in button away. -#}
     <pre class="folio-terminal no-copy" tabindex="0"><code>{% for line in home.terminal %}<span{% if line[:2] == "$ " %} class="folio-terminal__cmd"{% endif %}>{{ line | e }}
 </span>{% endfor %}</code></pre>
+  {% elif code %}
+    {#- The script types any .folio-terminal; data-painted keeps the highlighter's colors. -#}
+    <div class="folio-code md-typeset">{{ code | replace('<pre>', '<pre class="folio-terminal">') | replace('<span id="__span', '<span data-painted id="__span') | safe }}</div>
   {% elif home.pictures %}
     <div class="folio-picture folio-slides md-typeset">
       {% for p in home.pictures %}

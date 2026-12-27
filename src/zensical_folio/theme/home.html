@@ -5,12 +5,23 @@
   {% set home = page.meta.home or {} %}
   <div class="md-content folio-home" data-md-component="content">
     <a id="__skip" tabindex="-1"></a>
+    {#- With `home.code`, the first code block of the page moves up to the hero. -#}
+    {% set body = page.content %}
+    {% set code = "" %}
+    {% if home.code and not (home.terminal or home.picture or home.pictures) %}
+      {% set parts = body | split('<div class="language-', 1) | list %}
+      {% if parts | length > 1 %}
+        {% set tail = parts[1] | split('</div>', 1) | list %}
+        {% set code = '<div class="language-' ~ tail[0] ~ '</div>' %}
+        {% set body = parts[0] ~ tail[1] %}
+      {% endif %}
+    {% endif %}
     {% include "partials/home/hero.html" %}
     {% include "partials/home/highlights.html" %}
     {% include "partials/home/install.html" %}
-    {% if page.content %}
+    {% if body | trim %}
       <div class="folio-home__body md-typeset">
-        {% if (config.extra.folio or {}).mermaid %}{{ page.content }}{% else %}{{ page.content | replace('<pre class="mermaid">', '<pre class="folio-diagram">') }}{% endif %}
+        {% if (config.extra.folio or {}).mermaid %}{{ body }}{% else %}{{ body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') }}{% endif %}
       </div>
     {% endif %}
   </div>

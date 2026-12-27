@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `home.code: true` puts the page's first code block at the top, typed like the terminal.
 - Home buttons take an `icon`.
 - Slideshow of pictures: `home.pictures` on the home page, `<div class="folio-slides">` in a
   page. Arrows, dots, keyboard and swipe; no autoplay.

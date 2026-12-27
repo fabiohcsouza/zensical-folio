@@ -151,3 +151,9 @@ def test_home_pictures_become_a_slideshow(tmp_path: Path) -> None:
     assert "home.pictures" in home and "folio-slides" in home
     assert (site / "assets/folio/js/slides.js").is_file()
     assert "assets/folio/js/slides.js" in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_home_code_moves_the_first_block_to_the_hero() -> None:
+    home = (THEME / "home.html").read_text(encoding="utf-8")
+    hero = (THEME / "partials/home/hero.html").read_text(encoding="utf-8")
+    assert "home.code" in home and "folio-terminal" in hero and "data-painted" in hero

@@ -60,6 +60,7 @@ links = [
   { name = "Docs", href = "install/" },
   { name = "Components", href = "components/" },   # only when there are components
   { name = "API", href = "api/" },
+  { name = "About", href = "about/" },          # always last
 ]
 ```
 
@@ -100,3 +101,6 @@ home:
 ```
 
 The `icon` key needs the next release of the theme.
+
+A home that shows code or commands types them: `terminal` for commands, `code: true` for the
+first code block of the page. Do not copy the theme's templates for this.
