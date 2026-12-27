@@ -206,5 +206,15 @@
     if (!input || !word) return;
     input.placeholder = word;
     input.setAttribute('aria-label', word);
+    // Before typing, the panel is empty and looks broken: say what it waits for.
+    if (target.shadowRoot.querySelector('style[data-folio]')) return;
+    const style = document.createElement('style');
+    style.dataset.folio = '';
+    const hint = document.documentElement.lang.startsWith('pt') ? 'Digite para buscar' : 'Type to search';
+    style.textContent = `div:has(> div > input:placeholder-shown) + div::before {
+      content: "${hint}"; display: block; padding: 2rem 1rem; text-align: center;
+      font-size: .7rem; color: var(--muted);
+    }`;
+    target.shadowRoot.append(style);
   });
 })();

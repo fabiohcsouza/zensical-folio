@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The search panel says "Type to search" while it is empty.
+
 ## 0.0.7
 
 - A closed collapsible block had less space under its title than over it.
