@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.0.8
 
-- The search panel says "Type to search" while it is empty.
+- Before you type, the search panel lists the pages in the menu's order. Arrows move through them. The panel has no borders.
 
 ## 0.0.7
 
