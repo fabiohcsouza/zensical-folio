@@ -29,6 +29,9 @@ On a narrow window the header links move into the menu. On a phone the icons do 
 The header button opens the Appearance panel. The reader's choices are saved in their browser,
 one set per site.
 
+![The Appearance panel](assets/images/panel-light.png#only-light){ width="310" }
+![The Appearance panel](assets/images/panel-dark.png#only-dark){ width="310" }
+
 | Setting    | Values                                                             | Project default | Reader |
 | ---------- | ------------------------------------------------------------------ | --------------- | ------ |
 | Mode       | system, light, dark                                                | no              | yes    |
