@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Mermaid diagrams: boxes are a fill without a border. Divider lines inside class diagram boxes
+  are gone with it.
+- Buttons and card grids in a page: filled, without borders. The primary button's text was
+  invisible in dark mode.
+
 ## 0.0.6
 
 - `extra.folio.mermaid`: path to your own copy of Mermaid, so diagrams are drawn without a

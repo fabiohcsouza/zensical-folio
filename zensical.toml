@@ -24,10 +24,13 @@ nav = [
     { "Tables" = "writing/tables.md" },
     { "Notes" = "writing/notes.md" },
     { "Pictures" = "writing/pictures.md" },
+    { "Diagrams" = "writing/diagrams.md" },
+    { "Buttons and cards" = "writing/components.md" },
   ] },
   { "Examples" = [
     { "Component page" = "examples/component.md" },
-    { "Changelog" = "https://github.com/fabiohcsouza/zensical-folio/blob/master/CHANGELOG.md" },
+    { "App home page" = "examples/home-app.md" },
+    { "Changelog" = "changelog.md" },
   ] },
 ]
 

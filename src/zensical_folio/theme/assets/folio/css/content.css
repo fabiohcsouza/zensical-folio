@@ -532,3 +532,42 @@ html:has(.zoom[open]) {
     padding-block: 0.5rem;
   }
 }
+
+/* Buttons and cards in the text: the same fills as the home's buttons, no border. */
+.md-typeset .md-button {
+  padding: 0.35em 1.1em;
+  border: 0;
+  border-radius: var(--folio-radius-s);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--solid);
+}
+
+.md-typeset .md-button--primary {
+  color: var(--page);
+  background: var(--accent);
+}
+
+.md-typeset .md-button:is(:hover, :focus) {
+  color: var(--text);
+  background: var(--solid);
+  opacity: 0.82;
+}
+
+.md-typeset .md-button--primary:is(:hover, :focus) {
+  color: var(--page);
+  background: var(--accent);
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li,
+.md-typeset .grid > .card {
+  border: 0;
+  border-radius: var(--folio-radius);
+  background: var(--solid);
+}
+
+.md-typeset .grid.cards > :is(ul, ol) > li:is(:hover, :focus-within),
+.md-typeset .grid > .card:is(:hover, :focus-within) {
+  border: 0;
+  box-shadow: none;
+}

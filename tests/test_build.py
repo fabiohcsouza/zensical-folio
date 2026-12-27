@@ -135,3 +135,11 @@ def test_home_terminal_hides_text_only_through_an_animation() -> None:
     assert "animation: folio-type" in home
     assert home.count("visibility: hidden") == 1  # keyframe only: without animation, all shows
     assert "animation: none !important" in (css / "appearance.css").read_text(encoding="utf-8")
+
+
+def test_diagram_colours_that_paint_text_stay_readable() -> None:
+    css = (THEME / "assets/folio/css/tokens.css").read_text(encoding="utf-8")
+    assert "--md-mermaid-node-fg-color: transparent;" in css
+    assert "--md-mermaid-sequence-number-bg-color: var(--text);" in css
+    assert "--md-mermaid-sequence-number-fg-color: var(--page);" in css
+    assert "--md-mermaid-sequence-label-fg-color: var(--text);" in css
