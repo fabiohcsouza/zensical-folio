@@ -44,6 +44,8 @@ Then add `{ "Changelog" = "changelog.md" }` to `nav`.
 - The repository root has `README.md` with badges and the site link, `CHANGELOG.md` and,
   when public, `LICENSE`.
 - The theme is `folio`, with `github` and `pypi` set in `[project.extra.folio]`.
+- The docs workflow runs `python -m zensical_folio.facts` before the build, and runs again
+  [after a release](publish.md#after-a-release). Without it the header shows no version.
 - `uv run zensical build --strict` shows no warnings.
 - Every code block has a language, and examples are generic.
 - An example of the theme's Markdown has ["Preview" and "Code" tabs](writing/tabs.md).

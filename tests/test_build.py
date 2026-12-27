@@ -3,6 +3,7 @@
 import re
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -10,6 +11,7 @@ import pytest
 import zensical_folio
 
 THEME = Path(zensical_folio.theme.__file__).parent
+REPO = Path(__file__).parents[1]
 # A URL a browser would fetch on its own: src, a stylesheet or preload link, url(), fetch().
 FETCHED = re.compile(
     r"""(?:\bsrc=["']?|<link\b[^>]*rel=["']?(?:stylesheet|preload|preconnect)[^>]*href=["']?"""
@@ -68,7 +70,10 @@ def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Pat
             assert (site / asset.relative_to(THEME)).is_file(), asset
 
     page = (site / "index.html").read_text(encoding="utf-8")
-    assert "assets/folio/css/tokens.css" in page
+    version = tomllib.loads((REPO / "pyproject.toml").read_text(encoding="utf-8"))
+    query = f"?v={version['project']['version']}"
+    assert f"assets/folio/css/tokens.css{query}" in page
+    assert f"assets/folio/js/folio.js{query}" in page
     assert '<p class="folio-lead">A lead line.</p>' in page
     # Neither of the two things that make the built-in script call another server.
     assert 'data-md-component="source"' not in page

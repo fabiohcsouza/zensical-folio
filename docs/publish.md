@@ -56,3 +56,23 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: deployment
 ```
+
+## After a release
+
+The header shows the release known at build time, so build the site again once the GitHub
+release exists:
+
+```bash
+gh workflow run docs.yml --ref master
+```
+
+A workflow that creates the release can end with that step. Its job needs `actions: write`:
+
+```yaml
+- run: gh workflow run docs.yml --ref master --repo "$GITHUB_REPOSITORY"
+  env:
+    GH_TOKEN: ${{ github.token }}
+```
+
+A `release` trigger is not enough: it runs on the tag, which the `github-pages` environment
+rejects by default.
