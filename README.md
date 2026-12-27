@@ -14,6 +14,7 @@ A documentation theme for [Zensical](https://zensical.org/), styled after the sh
 
 - Light, dark and system modes, with a panel for accent, density and text size.
 - Grouped menu, breadcrumbs, search and pictures that open large.
+- Home page with a typed terminal or code block, or a slideshow of pictures.
 - Interface in English and Portuguese.
 - No requests to third-party servers.
 

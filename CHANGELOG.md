@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.7
 
 - `home.sidebar: true` keeps the menu beside a home page.
 - `home.code: true` puts the page's first code block at the top, typed like the terminal.
