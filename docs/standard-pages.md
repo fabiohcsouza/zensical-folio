@@ -100,7 +100,7 @@ home:
     - { label: GitHub, href: "https://github.com/owner/name", icon: fontawesome/brands/github }
 ```
 
-The `icon` key needs the next release of the theme.
+The `icon` key needs zensical-folio 0.0.7 or newer.
 
 A home that shows code or commands types them: `terminal` for commands, `code: true` for the
 first code block of the page. Do not copy the theme's templates for this.
