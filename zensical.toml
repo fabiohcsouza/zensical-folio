@@ -46,6 +46,7 @@ alternate = [
 [project.extra.folio]
 github = "fabiohcsouza/zensical-folio"
 pypi = "zensical-folio"
+mermaid = "assets/js/mermaid.min.js"
 links = [
   { name = "Docs", href = "install/" },
   { name = "Writing", href = "writing/text/" },
