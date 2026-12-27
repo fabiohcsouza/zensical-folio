@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.3
+
+- Fixed: nested docstrings in an API reference (mkdocstrings) had a bar down the left
+  side. The indent stays.
+
 ## 0.0.2
 
 - Published on PyPI: `uv add --dev zensical-folio`.

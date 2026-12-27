@@ -451,6 +451,11 @@ html:has(.zoom[open]) {
   color: var(--muted);
 }
 
+/* Nested docstrings (mkdocstrings): the indent stays, the built-in side bar goes. */
+.md-typeset div.doc-contents:not(.first) {
+  border-left: 0;
+}
+
 @media screen and (max-width: 44.9375em) {
   .md-typeset .folio-step a {
     width: var(--folio-tap);
