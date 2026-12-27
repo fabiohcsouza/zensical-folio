@@ -16,17 +16,35 @@ description: Headings, paragraphs, lists, quotes and footnotes.
     ~~struck text~~ and ==marked text==. Press ++ctrl+k++ to search.
     ```
 
-## Second level
+=== "Preview"
 
-Listed under "On this page".
+    ## Second level
 
-### Third level
+    Listed under "On this page".
 
-Listed too, one step in.
+    ### Third level
 
-#### Fourth level
+    Listed too, one step in.
 
-Listed too, two steps in.
+    #### Fourth level
+
+    Listed too, two steps in.
+
+=== "Code"
+
+    ```markdown
+    ## Second level
+
+    Listed under "On this page".
+
+    ### Third level
+
+    Listed too, one step in.
+
+    #### Fourth level
+
+    Listed too, two steps in.
+    ```
 
 ## Lists
 
