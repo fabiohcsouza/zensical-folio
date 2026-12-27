@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.6
 
 - `extra.folio.mermaid`: path to your own copy of Mermaid, so diagrams are drawn without a
   CDN. Without it they stay as code, as before.
