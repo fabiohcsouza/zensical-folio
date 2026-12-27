@@ -20,6 +20,13 @@
     appearance script needs, and a project's own extrahead does not replace it. -#}
 {% block analytics %}
   {% include "partials/folio/appearance_head.html" %}
+  {#- The built-in script asks unpkg.com for Mermaid only when the page has none. -#}
+  {% set mermaid = (config.extra.folio or {}).mermaid %}
+  {% if mermaid %}
+    <script src="{{ mermaid | url }}"></script>
+    {#- The file is missing: a stand-in that never draws, so nothing is asked of unpkg.com. -#}
+    <script>window.mermaid || (window.mermaid = { initialize() {}, render: () => new Promise(() => {}) })</script>
+  {% endif %}
 {% endblock %}
 
 {% block tabs %}{% endblock %}

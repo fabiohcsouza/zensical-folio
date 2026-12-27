@@ -135,5 +135,13 @@ one here, the reader's accent no longer changes it.
 
 Folio loads nothing from other servers, and `repo_url` does not ask GitHub for stars.
 
-Mermaid diagrams stay as code, because the built-in script loads Mermaid from a CDN. Use an
-SVG [picture](writing/pictures.md) instead.
+Mermaid diagrams stay as code, because the built-in script would load Mermaid from a CDN. To
+draw them, put `mermaid.min.js` from the [Mermaid package](https://www.npmjs.com/package/mermaid)
+in your docs and name it:
+
+```toml title="zensical.toml"
+[project.extra.folio]
+mermaid = "assets/js/mermaid.min.js"  # docs/assets/js/mermaid.min.js
+```
+
+Without it, use an SVG [picture](writing/pictures.md).

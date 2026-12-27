@@ -26,8 +26,10 @@
     {% endif %}
   {% endset %}
   {% set body %}{% block content %}{% include "partials/content.html" %}{% endblock %}{% endset %}
-  {#- Mermaid would be fetched from unpkg.com: its blocks stay plain code. -#}
-  {% set body = body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') %}
+  {#- Without the project's own Mermaid, the blocks stay plain code: no third party. -#}
+  {% if not (config.extra.folio or {}).mermaid %}
+    {% set body = body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') %}
+  {% endif %}
   {{ pager }}
   {{ body | replace("</h1>", "</h1>" ~ under) }}
   {#- Previous and next, at the end of the content, above the footer's line. -#}
