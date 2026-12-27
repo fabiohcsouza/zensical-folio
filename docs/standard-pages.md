@@ -50,6 +50,23 @@ Then add `{ "Changelog" = "changelog.md" }` to `nav`.
 - Diagrams are Mermaid, drawn with [your own copy](writing/diagrams.md).
 - Nothing is loaded from third parties.
 
+## Files
+
+`docs/` holds pages. Everything else has its own folder:
+
+```text
+my-project/
+├── assets/images/      README pictures, such as the banner
+├── scripts/            scripts that build or capture
+└── docs/
+    ├── index.md
+    └── assets/images/  pictures the pages show
+```
+
+No loose picture or script beside the pages or at the root. A project whose build copies the
+root's `assets/images/` into the site keeps the pictures of the pages there too. Name a picture
+after what it shows (`home-dark.png`), and delete the ones no page uses.
+
 ## Navbar
 
 ```toml
