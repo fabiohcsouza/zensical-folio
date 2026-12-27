@@ -26,6 +26,24 @@
       at += m[0].length;
     }
   };
+  // Pygments colors only shell builtins: a line starting with any other command comes out
+  // plain, so it is painted here.
+  const commands = () => {
+    for (const code of document.querySelectorAll(':is(.language-bash, .language-sh, .language-shell) pre:not(.folio-terminal) > code:not([data-painted])')) {
+      code.dataset.painted = '';
+      if (code.textContent.includes('<<')) continue; // here-document: not commands
+      for (const line of code.querySelectorAll(':scope > span')) {
+        const nodes = [...line.childNodes].filter((n) => n.nodeName !== 'A');
+        const first = nodes.find((n) => n.textContent.trim());
+        if (!first || first.nodeType !== Node.TEXT_NODE) continue; // Pygments knew it
+        const text = nodes.map((n) => n.textContent).join('');
+        const body = text.replace(/\n$/, '');
+        nodes.forEach((n) => n.remove());
+        shell(line, body);
+        put(line, null, text.slice(body.length));
+      }
+    }
+  };
   const value = (parent, text) => {
     let m;
     if ((m = /^(?:"(?:[^"\\]|\\.)*"|'[^']*')/.exec(text))) put(parent, 's2', m[0]);
@@ -80,6 +98,7 @@
     }
   };
   const paint = () => {
+    commands();
     for (const line of document.querySelectorAll('.folio-terminal code > span:not([data-painted])')) {
       const text = line.textContent;
       const nl = text.endsWith('\n') ? '\n' : '';
