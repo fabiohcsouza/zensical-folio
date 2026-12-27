@@ -78,4 +78,5 @@ links = [
   { name = "Docs", href = "install/" },
   { name = "Components", href = "writing/" },
   { name = "Examples", href = "examples/home-app/" },
+  { name = "About", href = "about/" },
 ]
