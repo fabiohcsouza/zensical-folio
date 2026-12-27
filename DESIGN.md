@@ -5,7 +5,7 @@ Organisation after the uv docs, look after the shadcn docs. Values live in
 
 - Neutral greys, plus one optional accent. Without one, color is for code, focus and note icons.
 - The accent goes on the primary button, link underline and hover, focus ring, the current
-  item of "On this page" and the panel's chosen button and switch. Nothing else.
+  item of "On this page" and the panel's switch. Nothing else.
 - Each accent has a light and a dark value. `tests/test_contrast.py` keeps every accent and
   base readable.
 - Density changes space, never text size. Phones keep 40px targets.

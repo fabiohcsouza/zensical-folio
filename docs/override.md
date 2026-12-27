@@ -14,6 +14,17 @@ custom_dir = "overrides"
 
 A file in `overrides/` replaces the file of the same name in the theme.
 
+```text
+my-project/
+├── zensical.toml
+├── docs/
+└── overrides/
+    ├── main.html                  replaces the theme's main.html
+    └── partials/
+        └── home/
+            └── highlights.html    replaces the highlight area
+```
+
 ## The highlight area
 
 Create `overrides/partials/home/highlights.html` to draw your own block on the home page.

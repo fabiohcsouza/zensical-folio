@@ -8,6 +8,10 @@
     {% include "partials/home/hero.html" %}
     {% include "partials/home/highlights.html" %}
     {% include "partials/home/install.html" %}
-    {% if page.content %}<div class="folio-home__body md-typeset">{{ page.content | replace('<pre class="mermaid">', '<pre class="folio-diagram">') }}</div>{% endif %}
+    {% if page.content %}
+      <div class="folio-home__body md-typeset">
+        {% if (config.extra.folio or {}).mermaid %}{{ page.content }}{% else %}{{ page.content | replace('<pre class="mermaid">', '<pre class="folio-diagram">') }}{% endif %}
+      </div>
+    {% endif %}
   </div>
 {% endblock %}

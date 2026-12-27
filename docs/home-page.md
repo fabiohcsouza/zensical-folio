@@ -6,6 +6,9 @@ description: A home page written in front matter.
 
 Set `template: home.html` on `docs/index.md`. Every key is optional.
 
+![A home page made with Folio](assets/images/home-light.png#only-light)
+![A home page made with Folio](assets/images/home-dark.png#only-dark)
+
 ```yaml title="docs/index.md"
 ---
 title: My project

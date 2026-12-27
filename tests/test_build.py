@@ -90,6 +90,16 @@ def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Pat
         assert not found, f"{file}: {found.group()}"
 
 
+def test_own_mermaid_keeps_the_diagram_and_loads_it_before_the_built_in_script(
+    tmp_path: Path,
+) -> None:
+    site = build(tmp_path, 'mermaid = "assets/mermaid.min.js"\n')
+    page = (site / "index.html").read_text(encoding="utf-8")
+    assert 'class="mermaid"' in page
+    stand_in = page.index("window.mermaid || (window.mermaid =")
+    assert page.index("assets/mermaid.min.js") < stand_in < page.index("assets/javascripts/bundle")
+
+
 def test_generator_false_hides_the_made_with_line(tmp_path: Path) -> None:
     site = build(tmp_path, "\n[project.extra]\ngenerator = false\n")
     page = (site / "index.html").read_text(encoding="utf-8")

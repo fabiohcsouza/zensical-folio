@@ -63,6 +63,7 @@ links = [{ name = "Docs", href = "install/" }]
 | `pypi`       | PyPI icon.                                             |
 | `links`      | Header links: a path in the site, or a full URL.       |
 | `appearance` | Defaults for `accent`, `density`, `base` and `radius`. |
+| `mermaid`    | Path to your own `mermaid.min.js`, to draw diagrams.   |
 
 The GitHub numbers are read when the site is built. Set `custom_dir = "overrides"` under
 `[project.theme]` and run this before the build:
@@ -72,8 +73,8 @@ uv run python -m zensical_folio.facts
 ```
 
 For a home page, set `template: home.html` in the front matter
-([all the keys](https://github.com/fabiohcsouza/zensical-folio/blob/master/docs/home-page.md)). Mermaid diagrams stay as code, because the built-in
-script loads Mermaid from a CDN.
+([all the keys](https://github.com/fabiohcsouza/zensical-folio/blob/master/docs/home-page.md)). Mermaid diagrams stay as code unless you set `mermaid`,
+because the built-in script would load Mermaid from a CDN.
 
 ## Develop
 
