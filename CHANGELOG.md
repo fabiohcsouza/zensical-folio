@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.9
 
 - `partials/home/extra.html`: an empty place on the home page for your own block, under the buttons.
 
