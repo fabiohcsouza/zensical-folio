@@ -4,7 +4,8 @@ description: Um tema de documentação para o Zensical, no estilo das docs do sh
 template: home.html
 home:
   buttons:
-    - { label: Instalar, href: install/ }
+    - { label: Instalar, href: install/, icon: lucide/rocket }
+    - { label: GitHub, href: "https://github.com/fabiohcsouza/zensical-folio", icon: fontawesome/brands/github }
   terminal:
     - "$ cat zensical.toml"
     - "[project]"

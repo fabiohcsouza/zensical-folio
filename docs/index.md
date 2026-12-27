@@ -4,8 +4,9 @@ description: A documentation theme for Zensical, styled after the shadcn docs.
 template: home.html
 home:
   buttons:
-    - { label: Install, href: install/ }
-    - { label: See every element, href: writing/text/ }
+    - { label: Get started, href: install/, icon: lucide/rocket }
+    - { label: Components, href: writing/, icon: lucide/blocks }
+    - { label: GitHub, href: "https://github.com/fabiohcsouza/zensical-folio", icon: fontawesome/brands/github }
   terminal:
     - "$ cat zensical.toml"
     - "[project]"
