@@ -157,3 +157,9 @@ def test_home_code_moves_the_first_block_to_the_hero() -> None:
     home = (THEME / "home.html").read_text(encoding="utf-8")
     hero = (THEME / "partials/home/hero.html").read_text(encoding="utf-8")
     assert "home.code" in home and "folio-terminal" in hero and "data-painted" in hero
+
+
+def test_home_with_sidebar_keeps_the_menu() -> None:
+    home = (THEME / "home.html").read_text(encoding="utf-8")
+    css = (THEME / "assets/folio/css/home.css").read_text(encoding="utf-8")
+    assert "folio-home--sidebar" in home and ":not(.folio-home--sidebar)" in css

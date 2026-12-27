@@ -35,6 +35,7 @@ home:
 | `name`             | Big name. The default is `site_name`.                                      |
 | `buttons`          | Two or three `label`, `href` and optional `icon`. The first one stands out.  |
 | `terminal`         | Lines of a terminal block. Lines starting with `$` are commands.           |
+| `sidebar`          | `true`: keep the menu beside the home, as on the other pages.              |
 | `code`             | `true`: the page's first code block moves to the top and types itself. Ignored with `terminal` or a picture. |
 | `picture`          | Instead of `terminal`: `light`, `dark` and `alt`.                          |
 | `pictures`         | Instead of `terminal`: a slideshow. List of `light`, `dark`, `alt`, `caption`. |

@@ -1,10 +1,10 @@
 /* The home page: what it is, what it does, how to get it. */
-.md-main__inner:has(> .folio-home) {
+.md-main__inner:has(> .folio-home:not(.folio-home--sidebar)) {
   display: block;
 }
 
-/* The menu is only a drawer here. */
-.md-main__inner:has(> .folio-home) > .folio-side:not(:popover-open),
+/* The menu is only a drawer here, unless the page asks for the sidebar. */
+.md-main__inner:has(> .folio-home:not(.folio-home--sidebar)) > .folio-side:not(:popover-open),
 .md-main__inner:has(> .folio-home) ~ .folio-toc {
   display: none;
 }
@@ -327,7 +327,7 @@
   margin-top: var(--folio-12);
 }
 
-.md-main:has(.folio-home) + .md-footer .folio-footer__inner {
+.md-main:has(.folio-home:not(.folio-home--sidebar)) + .md-footer .folio-footer__inner {
   max-width: 56rem;
   margin-inline: auto;
   padding: var(--folio-8) var(--folio-6) var(--folio-6);
@@ -371,4 +371,14 @@
 .folio-picture img {
   max-height: min(30rem, 70vh);
   object-fit: contain;
+}
+
+/* Beside the sidebar the column is narrow: text above, media below, no page-wide footer rules. */
+.folio-home--sidebar {
+  margin-inline: 0;
+  padding-block: var(--folio-6);
+}
+
+.folio-home--sidebar .folio-hero--media {
+  grid-template-columns: minmax(0, 1fr);
 }

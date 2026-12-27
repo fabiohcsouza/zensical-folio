@@ -3,7 +3,7 @@
 {% block container %}
   {% include "partials/folio/words.html" %}
   {% set home = page.meta.home or {} %}
-  <div class="md-content folio-home" data-md-component="content">
+  <div class="md-content folio-home{% if home.sidebar %} folio-home--sidebar{% endif %}" data-md-component="content">
     <a id="__skip" tabindex="-1"></a>
     {#- With `home.code`, the first code block of the page moves up to the hero. -#}
     {% set body = page.content %}

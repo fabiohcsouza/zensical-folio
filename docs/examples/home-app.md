@@ -3,6 +3,7 @@ title: My app
 description: A home page with pictures of the app.
 template: home.html
 home:
+  sidebar: true
   name: My app
   buttons:
     - { label: Get started, href: ../getting-started/, icon: lucide/rocket }
