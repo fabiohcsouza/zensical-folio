@@ -16,6 +16,7 @@ nav = [
     { "Home page" = "home-page.md" },
     { "Override" = "override.md" },
     { "Publish" = "publish.md" },
+    { "Standard pages" = "standard-pages.md" },
   ] },
   { "Writing pages" = [
     { "Headings and text" = "writing/text.md" },
