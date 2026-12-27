@@ -16,7 +16,7 @@ description: Headings, paragraphs, lists, quotes and footnotes.
     ~~struck text~~ and ==marked text==. Press ++ctrl+k++ to search.
     ```
 
-=== "Preview"
+===! "Preview"
 
     ## Second level
 
