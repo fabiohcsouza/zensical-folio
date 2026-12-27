@@ -1,0 +1,27 @@
+{#- GitHub, with the release, stars and forks known at build time, and PyPI. Nothing is asked of
+    either site by the visitor's browser. Used by the header and by the menu. -#}
+{% import "partials/folio/facts.html" as data %}
+{% set folio = config.extra.folio or {} %}
+{% set facts = data.facts %}
+{% if folio.github %}
+  {% set href = folio.github if "//" in folio.github else "https://github.com/" ~ folio.github %}
+  {% set label = "GitHub" %}
+  {% if facts.version %}{% set label = label ~ ", " ~ words.version ~ " " ~ facts.version %}{% endif %}
+  {% if facts.stars %}{% set label = label ~ ", " ~ facts.stars ~ " " ~ words.stars %}{% endif %}
+  {% if facts.forks %}{% set label = label ~ ", " ~ facts.forks ~ " forks" %}{% endif %}
+  <a class="folio-repo" href="{{ href }}" title="{{ label | e }}" aria-label="{{ label | e }}">
+    {% include ".icons/fontawesome/brands/github.svg" %}
+    {% if facts %}
+      <span class="folio-facts" aria-hidden="true">
+        {% for key, icon in [("version", "tag"), ("stars", "star"), ("forks", "git-fork")] %}
+          {% if facts[key] %}<span>{% include ".icons/lucide/" ~ icon ~ ".svg" %}{{ facts[key] | e }}</span>{% endif %}
+        {% endfor %}
+      </span>
+    {% endif %}
+  </a>
+{% endif %}
+{% if folio.pypi %}
+  <a class="folio-repo" href="https://pypi.org/project/{{ folio.pypi | urlencode }}/" title="PyPI: {{ folio.pypi | e }}" aria-label="PyPI: {{ folio.pypi | e }}">
+    {% include ".icons/lucide/package.svg" %}
+  </a>
+{% endif %}

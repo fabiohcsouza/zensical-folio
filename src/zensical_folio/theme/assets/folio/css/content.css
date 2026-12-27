@@ -1,0 +1,500 @@
+/* The reading column. */
+.folio-main .md-content__inner {
+  margin: 0;
+  padding: 0;
+}
+
+.folio-main .md-content__inner::before,
+.folio-main .md-content__inner::after {
+  display: none;
+}
+
+.md-typeset {
+  font-size: 0.72rem;
+  line-height: 1.7;
+  letter-spacing: 0;
+  overflow-wrap: break-word;
+}
+
+.md-typeset h1 {
+  margin: 0 0 var(--folio-2);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.folio-lead {
+  margin: 0 0 var(--folio-6);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.md-typeset h2 {
+  margin: var(--folio-12) 0 var(--folio-3);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.md-typeset h3 {
+  margin: var(--folio-8) 0 var(--folio-2);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.md-typeset :is(h4, h5, h6) {
+  margin: var(--folio-6) 0 var(--folio-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: none;
+  color: var(--text);
+}
+
+.md-typeset a {
+  text-decoration: underline;
+  text-decoration-color: #8888;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 150ms;
+}
+
+.md-typeset a:hover {
+  color: var(--text);
+  text-decoration-color: currentcolor;
+}
+
+.md-typeset .headerlink {
+  text-decoration: none;
+}
+
+.md-typeset hr {
+  margin: var(--folio-8) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+/* Previous and next, small, beside the title. */
+.folio-step {
+  float: right;
+  display: flex;
+  gap: var(--folio-1);
+  margin: 0.1rem 0 var(--folio-2) var(--folio-4);
+}
+
+.md-typeset .folio-step a {
+  display: grid;
+  place-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  background: var(--fill);
+  transition: color 150ms, transform 150ms var(--folio-ease);
+}
+
+.md-typeset .folio-step a:hover {
+  color: var(--text);
+}
+
+.md-typeset .folio-step a:active {
+  transform: scale(0.94);
+}
+
+.folio-step svg {
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+/* "On this page", folded under the title where there is no room at the right. */
+.md-typeset .folio-onpage {
+  display: block;
+  margin: 0 0 var(--folio-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius);
+  font-size: var(--folio-small);
+  background: var(--fill);
+  box-shadow: none;
+}
+
+.md-typeset .folio-onpage summary {
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.5rem var(--folio-4);
+  font-weight: 500;
+  background: none;
+  cursor: pointer;
+}
+
+.md-typeset .folio-onpage summary::before {
+  display: none;
+}
+
+.md-typeset .folio-onpage summary::after {
+  top: 0.65rem;
+  right: var(--folio-3);
+}
+
+.md-typeset .folio-onpage ul {
+  margin: 0;
+  padding: 0 var(--folio-4) var(--folio-3);
+  list-style: none;
+}
+
+.md-typeset .folio-onpage li {
+  margin: 0;
+}
+
+.md-typeset .folio-onpage a {
+  display: block;
+  padding: var(--folio-2) 0;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-typeset .folio-onpage {
+    display: none;
+  }
+}
+
+/* Tables: thin rows, no box. A wide one scrolls inside itself. */
+.md-typeset table:not([class]) {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--folio-small);
+}
+
+.md-typeset .md-typeset__table {
+  display: block;
+  padding: 0;
+}
+
+.md-typeset .md-typeset__table table:not([class]) {
+  display: table;
+  width: 100%;
+  overflow: visible;
+}
+
+.md-typeset table:not([class]) :is(th, td) {
+  min-width: 4rem;
+  padding: var(--folio-2) var(--folio-3);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.md-typeset table:not([class]) :is(th, td):first-child {
+  padding-left: 0;
+}
+
+.md-typeset table:not([class]) th {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.md-typeset table:not([class]) tbody tr {
+  transition: background-color 150ms;
+}
+
+.md-typeset table:not([class]) tbody tr:hover {
+  background: var(--fill);
+  box-shadow: none;
+}
+
+/* Notes: a neutral fill and an icon. No border, no colour down a side.
+   The scheme attribute outranks the per-type tint of the base theme. */
+[data-md-color-scheme] .md-typeset :is(.admonition, details:not(.folio-onpage)) {
+  margin: var(--folio-6) 0;
+  padding: 0 var(--folio-4);
+  border: 0;
+  border-radius: var(--folio-radius);
+  font-size: 0.68rem;
+  background: var(--fill);
+  box-shadow: none;
+}
+
+[data-md-color-scheme] .md-typeset :is(.admonition, details:not(.folio-onpage)) > :is(.admonition-title, summary) {
+  margin: 0 calc(-1 * var(--folio-4));
+  padding: var(--folio-3) var(--folio-8) var(--folio-1) 2.5rem;
+  border: 0;
+  font-weight: 600;
+  background: none;
+}
+
+[data-md-color-scheme] .md-typeset details:not(.folio-onpage) > summary {
+  padding-bottom: var(--folio-3);
+}
+
+[data-md-color-scheme] .md-typeset :is(.admonition, details:not(.folio-onpage)) > :is(.admonition-title, summary)::before {
+  top: calc(var(--folio-3) + 0.15rem);
+  left: var(--folio-4);
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+[data-md-color-scheme] .md-typeset details:not(.folio-onpage) > summary::after {
+  top: var(--folio-3);
+  right: var(--folio-3);
+}
+
+.md-typeset .admonition > :last-child,
+.md-typeset details > :last-child {
+  margin-bottom: var(--folio-3);
+}
+
+[data-md-color-scheme] .md-typeset .admonition-title:only-child {
+  margin-bottom: 0;
+  padding-bottom: var(--folio-3);
+}
+
+/* Pictures. */
+.md-typeset img {
+  border-radius: var(--folio-radius-s);
+}
+
+.md-typeset figcaption {
+  color: var(--muted);
+  font-style: normal;
+  font-size: var(--folio-small);
+}
+
+[data-md-color-scheme="slate"] img[src$="#only-light"],
+[data-md-color-scheme="default"] img[src$="#only-dark"],
+[data-md-color-scheme="slate"] .folio-only-light,
+[data-md-color-scheme="default"] .folio-only-dark {
+  display: none;
+}
+
+img[role="button"] {
+  cursor: zoom-in;
+}
+
+img[role="button"]:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+html:has(.zoom[open]) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.zoom {
+  max-width: none;
+  max-height: none;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000000e6;
+  cursor: zoom-out;
+}
+
+.zoom[open] {
+  display: grid;
+  place-items: center;
+  animation: folio-fade 180ms var(--folio-ease);
+}
+
+.zoom::backdrop {
+  background: none;
+}
+
+.zoom img {
+  max-width: 96vw;
+  max-height: 92vh;
+  border-radius: var(--folio-radius-s);
+}
+
+.zoom:not(.is-single) img {
+  max-height: calc(100vh - 8rem);
+}
+
+.zoom button {
+  position: fixed;
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius-s);
+  color: #ededed;
+  background: #262626;
+  cursor: pointer;
+}
+
+.zoom button svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.zoom__close {
+  top: 0.6rem;
+  right: 0.6rem;
+}
+
+.zoom__prev,
+.zoom__next {
+  bottom: 0.6rem;
+}
+
+.zoom__prev {
+  left: calc(50% - 2.2rem);
+}
+
+.zoom__next {
+  left: calc(50% + 0.2rem);
+}
+
+.zoom.is-single :is(.zoom__prev, .zoom__next) {
+  display: none;
+}
+
+@keyframes folio-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  .md-typeset {
+    font-size: 0.75rem;
+  }
+}
+
+.md-typeset details.folio-onpage {
+  padding: 0;
+}
+
+.md-typeset .folio-onpage summary {
+  border-radius: var(--folio-radius);
+}
+
+/* A name in a table cell stays in one piece; the table scrolls instead. */
+.md-typeset table:not([class]) code {
+  white-space: nowrap;
+  word-break: normal;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .md-typeset__scrollwrap {
+    margin-inline: 0;
+  }
+
+  .md-typeset .md-typeset__table {
+    padding: 0;
+  }
+}
+
+.md-typeset details.folio-onpage > summary,
+.md-typeset details.folio-onpage:not([open]) > summary {
+  margin: 0;
+}
+
+/* Long text in a cell keeps a readable measure when the table scrolls. */
+.md-typeset table:not([class]) td:nth-child(n + 5):last-child {
+  min-width: 9rem;
+}
+
+.md-typeset pre > code {
+  scrollbar-width: thin;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .folio-step a {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .md-typeset .folio-onpage summary {
+    min-height: 2rem;
+    padding-block: 0.55rem;
+  }
+
+  .md-typeset .md-code__button {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .md-typeset .md-code__button::after {
+    margin: auto;
+  }
+
+  .folio-path a {
+    display: inline-block;
+    padding-block: 0.55rem;
+  }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .folio-lead {
+    clear: right;
+  }
+
+  /* Code keeps the column's edges, like text and tables. */
+  .md-content__inner > .highlight,
+  .md-content__inner > .highlight > pre {
+    margin-inline: 0;
+  }
+
+  .md-content__inner > .highlight > pre > code,
+  .md-content__inner > .highlight > .filename {
+    border-radius: var(--folio-radius);
+  }
+
+  .md-content__inner > .highlight > .filename + pre > code {
+    border-radius: 0 0 var(--folio-radius) var(--folio-radius);
+  }
+}
+
+/* Phones: 40px hit areas that leave the layout as it is. */
+@media screen and (max-width: 44.984375em) {
+  .md-typeset .headerlink,
+  .folio-path a {
+    position: relative;
+  }
+
+  .md-typeset .headerlink::after,
+  .folio-path a::after,
+  .md-skip::after {
+    content: "";
+    position: absolute;
+  }
+
+  .md-typeset .headerlink::after {
+    top: 50%;
+    left: 50%;
+    width: 2rem;
+    height: 2rem;
+    transform: translate(-50%, -50%);
+  }
+
+  .folio-path a::after {
+    inset: -1px -3px;
+  }
+
+  .md-skip::after {
+    inset: -0.3rem 0;
+  }
+
+  .md-typeset .folio-onpage a {
+    padding-block: 0.5rem;
+  }
+}

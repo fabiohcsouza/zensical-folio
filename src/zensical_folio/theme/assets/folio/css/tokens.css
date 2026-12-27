@@ -1,0 +1,108 @@
+/* Fonts, neutral colours, one radius scale, one spacing scale. 1rem = 20px at every width. */
+@font-face {
+  font-family: "Geist";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/geist-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../fonts/geist-mono-wght-normal.woff2") format("woff2");
+}
+
+:root {
+  --md-text-font: "Geist";
+  --md-code-font: "Geist Mono";
+  --folio-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --folio-radius-s: 6px;
+  --folio-radius: 10px;
+  --folio-1: 0.2rem; /* 4px */
+  --folio-2: 0.4rem;
+  --folio-3: 0.6rem;
+  --folio-4: 0.8rem;
+  --folio-6: 1.2rem;
+  --folio-8: 1.6rem;
+  --folio-12: 2.4rem;
+  --folio-header: 2.6rem;
+  --folio-column: 34rem;
+  --folio-small: 0.65rem;
+}
+
+html,
+html:root {
+  font-size: 125%;
+}
+
+[data-md-color-scheme] {
+  --page: #fafafa;
+  --surface: #fff;
+  --fill: #0000000b;
+  --solid: #f1f1f1;
+  --text: #171717;
+  --muted: #5c5c5c;
+  --line: #00000014;
+  --focus: #1d63c9;
+  --hl-keyword: #8e3a9d;
+  --hl-string: #17693a;
+  --hl-number: #9a4d00;
+  --hl-function: #1b5cb8;
+  --hl-comment: #666;
+  color-scheme: light;
+}
+
+[data-md-color-scheme="slate"] {
+  --page: #0a0a0a;
+  --surface: #171717;
+  --fill: #ffffff12;
+  --solid: #161616;
+  --text: #ededed;
+  --muted: #a1a1a1;
+  --line: #ffffff17;
+  --focus: #60a5fa;
+  --hl-keyword: #d7a6e8;
+  --hl-string: #8fd6a4;
+  --hl-number: #f0b878;
+  --hl-function: #8cbcf7;
+  --hl-comment: #929292;
+  color-scheme: dark;
+}
+
+[data-md-color-scheme][data-md-color-primary] {
+  --md-default-fg-color: var(--text);
+  --md-default-fg-color--light: var(--muted);
+  --md-default-fg-color--lighter: var(--muted);
+  --md-default-fg-color--lightest: var(--line);
+  --md-default-bg-color: var(--page);
+  --md-default-bg-color--light: var(--page);
+  --md-typeset-color: var(--text);
+  --md-typeset-a-color: var(--text);
+  --md-typeset-mark-color: #f5c84240;
+  --md-primary-fg-color: var(--text);
+  --md-accent-fg-color: var(--text);
+  --md-accent-fg-color--transparent: var(--fill);
+  --md-code-bg-color: var(--solid);
+  --md-code-bg-color--light: var(--solid);
+  --md-code-bg-color--lighter: var(--solid);
+  --md-code-fg-color: var(--text);
+  --md-code-hl-color: var(--text);
+  --md-code-hl-color--light: var(--fill);
+  --md-code-hl-keyword-color: var(--hl-keyword);
+  --md-code-hl-constant-color: var(--hl-keyword);
+  --md-code-hl-string-color: var(--hl-string);
+  --md-code-hl-special-color: var(--hl-string);
+  --md-code-hl-number-color: var(--hl-number);
+  --md-code-hl-function-color: var(--hl-function);
+  --md-code-hl-name-color: var(--text);
+  --md-code-hl-operator-color: var(--muted);
+  --md-code-hl-punctuation-color: var(--muted);
+  --md-code-hl-variable-color: var(--text);
+  --md-code-hl-generic-color: var(--muted);
+  --md-code-hl-comment-color: var(--hl-comment);
+}
+
+::selection {
+  background: #3b82f640;
+}

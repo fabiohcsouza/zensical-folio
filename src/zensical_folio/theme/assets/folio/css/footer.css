@@ -1,0 +1,88 @@
+/* Previous and next in full, then the licence line. */
+.folio-footer.md-footer {
+  color: var(--muted);
+  background: none;
+}
+
+.folio-footer__inner {
+  max-width: calc(var(--folio-column) + 2 * var(--folio-6));
+  margin-inline: auto;
+  padding: 0 var(--folio-6) var(--folio-6);
+}
+
+.folio-pager {
+  display: flex;
+  gap: var(--folio-3);
+}
+
+.folio-pager a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--folio-1);
+  max-width: 48%;
+  padding: var(--folio-3) var(--folio-4);
+  border-radius: var(--folio-radius);
+  font-size: var(--folio-small);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--fill);
+  transition: background-color 150ms;
+}
+
+.folio-pager span {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-2);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.folio-pager svg {
+  width: 0.7rem;
+  height: 0.7rem;
+  fill: none;
+  stroke: currentcolor;
+  transition: transform 180ms var(--folio-ease);
+}
+
+.folio-pager__prev:hover svg {
+  transform: translateX(-3px);
+}
+
+.folio-pager__next:hover svg {
+  transform: translateX(3px);
+}
+
+.folio-pager__next {
+  align-items: flex-end;
+  margin-left: auto;
+  text-align: right;
+}
+
+.folio-copyright {
+  margin: var(--folio-6) 0 0;
+  padding-top: var(--folio-4);
+  border-top: 1px solid var(--line);
+  font-size: 0.6rem;
+}
+
+@media screen and (min-width: 64em) {
+  .folio-footer__inner {
+    padding-left: calc(13rem + var(--folio-6));
+    max-width: calc(var(--folio-column) + 13rem + 2 * var(--folio-6));
+    /* the same centre as the column above */
+    margin-left: max(0px, calc((100% - 13rem - var(--folio-column) - 2 * var(--folio-6)) / 2));
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .folio-footer__inner {
+    margin-left: max(0px, calc((100% - 26rem - var(--folio-column) - 2 * var(--folio-6)) / 2));
+  }
+}
+
+/* With no pager the footer's own line is enough. */
+.folio-copyright:only-child {
+  margin: 0;
+  border: 0;
+}

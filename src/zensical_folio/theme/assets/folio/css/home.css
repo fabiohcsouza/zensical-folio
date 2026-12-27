@@ -1,0 +1,352 @@
+/* The home page: what it is, what it does, how to get it. */
+.md-main__inner:has(> .folio-home) {
+  display: block;
+}
+
+/* The menu is only a drawer here. */
+.md-main__inner:has(> .folio-home) > .folio-side:not(:popover-open),
+.md-main__inner:has(> .folio-home) ~ .folio-toc {
+  display: none;
+}
+
+.folio-home {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding: var(--folio-12) var(--folio-6);
+}
+
+.folio-hero {
+  display: grid;
+  gap: var(--folio-8);
+  align-items: center;
+  animation: folio-rise 500ms var(--folio-ease);
+}
+
+.folio-hero > * {
+  min-width: 0;
+}
+
+.folio-hero h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+.folio-hero p {
+  max-width: 24rem;
+  margin: var(--folio-4) 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.folio-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--folio-2);
+  margin-top: var(--folio-6);
+}
+
+.folio-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.7rem;
+  padding: 0 var(--folio-4);
+  border-radius: var(--folio-radius-s);
+  font-size: var(--folio-small);
+  font-weight: 500;
+  color: var(--text);
+  background: var(--fill);
+  transition: opacity 150ms, transform 150ms var(--folio-ease);
+}
+
+.folio-button:hover {
+  opacity: 0.82;
+}
+
+.folio-button:active {
+  transform: scale(0.97);
+}
+
+.folio-button--primary {
+  color: var(--page);
+  background: var(--text);
+}
+
+.folio-button--primary:focus,
+.folio-button--primary:hover {
+  color: var(--page);
+}
+
+.folio-terminal {
+  margin: 0;
+  padding: var(--folio-4) var(--folio-6);
+  border-radius: var(--folio-radius);
+  overflow-x: auto;
+  font-size: var(--folio-small);
+  line-height: 1.8;
+  background: var(--solid);
+}
+
+.folio-terminal code {
+  font-family: var(--md-code-font-family);
+  font-variant-ligatures: none;
+  color: var(--muted);
+}
+
+.folio-terminal span {
+  animation: folio-fade 300ms var(--folio-ease) backwards;
+}
+
+.folio-terminal__cmd {
+  color: var(--text);
+}
+
+.folio-terminal span:nth-child(2) { animation-delay: 120ms; }
+.folio-terminal span:nth-child(3) { animation-delay: 240ms; }
+.folio-terminal span:nth-child(4) { animation-delay: 360ms; }
+.folio-terminal span:nth-child(5) { animation-delay: 480ms; }
+.folio-terminal span:nth-child(6) { animation-delay: 600ms; }
+.folio-terminal span:nth-child(n + 7) { animation-delay: 720ms; }
+
+.folio-picture {
+  margin: 0;
+}
+
+.folio-picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--folio-radius);
+}
+
+[data-md-color-scheme="slate"] .folio-picture .folio-only-light,
+[data-md-color-scheme="default"] .folio-picture .folio-only-dark {
+  display: none;
+}
+
+.folio-section {
+  margin-top: 3.6rem;
+  padding-top: var(--folio-8);
+  border-top: 1px solid var(--line);
+}
+
+.folio-section h2 {
+  margin: 0 0 var(--folio-6);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.folio-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--folio-6) var(--folio-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-highlights li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--folio-3);
+  align-content: start;
+}
+
+.folio-highlights__icon {
+  grid-row: span 2;
+  display: grid;
+  place-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: var(--folio-radius-s);
+  background: var(--fill);
+}
+
+.folio-highlights__icon svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.folio-highlights h3 {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.6rem;
+}
+
+.folio-highlights p {
+  margin: 0;
+  font-size: var(--folio-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Install commands. */
+.folio-commands {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--folio-1);
+}
+
+.folio-commands input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.folio-commands label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.4rem;
+  padding: 0 var(--folio-3);
+  border-radius: var(--folio-radius-s);
+  font-size: var(--folio-small);
+  font-weight: 500;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.folio-commands input:checked + label {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-command {
+  display: flex;
+  order: 1;
+  align-items: center;
+  gap: var(--folio-2);
+  width: 100%;
+  margin-top: var(--folio-1);
+  padding: var(--folio-2) var(--folio-2) var(--folio-2) var(--folio-4);
+  border-radius: var(--folio-radius);
+  background: var(--solid);
+}
+
+.folio-commands input ~ .folio-command {
+  display: none;
+}
+
+.folio-commands input:nth-of-type(1):checked ~ .folio-command:nth-of-type(1),
+.folio-commands input:nth-of-type(2):checked ~ .folio-command:nth-of-type(2),
+.folio-commands input:nth-of-type(3):checked ~ .folio-command:nth-of-type(3),
+.folio-commands input:nth-of-type(4):checked ~ .folio-command:nth-of-type(4) {
+  display: flex;
+}
+
+.folio-command code {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: nowrap;
+  font-family: var(--md-code-font-family);
+  font-size: var(--folio-small);
+  line-height: 1.6rem;
+  font-variant-ligatures: none;
+  scrollbar-width: none;
+}
+
+.folio-command code > span:first-child {
+  color: var(--muted);
+  user-select: none;
+}
+
+.folio-command button {
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  background: none;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms;
+}
+
+.folio-command button[hidden] {
+  display: none;
+}
+
+.folio-command button:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-command button svg {
+  grid-area: 1 / 1;
+  width: 0.75rem;
+  height: 0.75rem;
+  fill: none;
+  stroke: currentcolor;
+  transition: opacity 150ms, transform 200ms var(--folio-ease);
+}
+
+.folio-command button svg + svg,
+.folio-command button.is-done svg:first-child {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.folio-command button.is-done svg + svg {
+  opacity: 1;
+  transform: none;
+}
+
+.folio-home__body {
+  max-width: var(--folio-column);
+  margin-top: var(--folio-12);
+}
+
+.md-main:has(.folio-home) + .md-footer .folio-footer__inner {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-left: var(--folio-6);
+}
+
+@media screen and (min-width: 60em) {
+  .folio-hero--media {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+}
+
+@media screen and (max-width: 44.984375em) {
+  .folio-home {
+    padding: var(--folio-8) var(--folio-4);
+  }
+
+  .folio-button,
+  .folio-commands label,
+  .folio-command button {
+    min-height: 2rem;
+  }
+
+  .folio-command button {
+    width: 2rem;
+  }
+
+  .folio-commands label {
+    justify-content: center;
+    min-width: 2rem;
+  }
+}
+
+@keyframes folio-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* A tall picture never pushes the page away. */
+.folio-picture img {
+  max-height: min(30rem, 70vh);
+  object-fit: contain;
+}

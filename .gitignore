@@ -1,0 +1,12 @@
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+.rumdl_cache/
+.cache/
+build/
+dist/
+site/
+# written by python -m zensical_folio.facts
+overrides/partials/folio/facts.html

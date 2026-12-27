@@ -1,0 +1,28 @@
+{#- One bar over the whole window: name and links at the left, search and buttons at the right. -#}
+{% include "partials/folio/words.html" %}
+{% set folio = config.extra.folio or {} %}
+<header class="md-header folio-header" data-md-component="header">
+  <nav class="md-header__inner" aria-label="{{ lang.t('header') }}">
+    <button type="button" class="md-header__button md-icon folio-burger" popovertarget="folio-side" aria-label="{{ words.menu }}">
+      {% include ".icons/lucide/menu.svg" %}
+    </button>
+    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="folio-brand" data-md-component="logo">
+      {% include "partials/logo.html" %}<span>{{ config.site_name }}</span>
+    </a>
+    <div class="folio-links">
+      {% for l in folio.links %}<a href="{{ l.href if '//' in l.href else l.href | url }}">{{ l.name }}</a>{% endfor %}
+    </div>
+    <span class="folio-space"></span>
+    {% if "search" in config.plugins %}
+      {% include "partials/search.html" %}
+    {% endif %}
+    <div class="folio-repos">{% include "partials/folio/repo.html" %}</div>
+    {% if config.extra.alternate %}
+      {% include "partials/alternate.html" %}
+    {% endif %}
+    {% if config.theme.palette %}
+      {% include "partials/palette.html" %}
+      {% include "partials/javascripts/palette.html" %}
+    {% endif %}
+  </nav>
+</header>

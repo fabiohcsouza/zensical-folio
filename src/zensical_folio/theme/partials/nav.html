@@ -1,0 +1,33 @@
+{#- The menu: groups with a small heading, always open. A drawer (native popover) on narrow windows. -#}
+{% include "partials/folio/words.html" %}
+{% set folio = config.extra.folio or {} %}
+{% macro items(list) %}
+  <ul>
+    {% for item in list %}
+      <li>
+        {% if item.children %}
+          <span class="folio-group">{{ item.title }}</span>
+          {{ items(item.children) }}
+        {% else %}
+          <a href="{{ item.url | url }}"{% if item.active %} aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endmacro %}
+{% set hidden = page.meta and page.meta.hide and "navigation" in page.meta.hide %}
+<div class="folio-side{% if hidden %} folio-side--off{% endif %}" id="folio-side" popover>
+  <div class="folio-side__top">
+    <span>{{ config.site_name }}</span>
+    <button type="button" class="md-icon" popovertarget="folio-side" popovertargetaction="hide" aria-label="{{ words.close }}">{% include ".icons/lucide/x.svg" %}</button>
+  </div>
+  <nav class="folio-nav" aria-label="{{ lang.t('nav') }}">
+    {% if folio.links %}
+      <ul class="folio-nav__links">
+        {% for l in folio.links %}<li><a href="{{ l.href if '//' in l.href else l.href | url }}">{{ l.name }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if nav %}{{ items(nav.items) }}{% endif %}
+    <div class="folio-nav__repos">{% include "partials/folio/repo.html" %}</div>
+  </nav>
+</div>

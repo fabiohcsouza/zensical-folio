@@ -1,0 +1,29 @@
+extends: material
+
+font: false
+static_templates: []
+
+# A project that sets `features` replaces this whole list.
+features:
+  - content.code.copy
+  - content.tabs.link
+
+palette:
+  - media: "(prefers-color-scheme)"
+    scheme: default
+    primary: white
+    toggle:
+      icon: lucide/sun-moon
+      name: System
+  - media: "(prefers-color-scheme: light)"
+    scheme: default
+    primary: white
+    toggle:
+      icon: lucide/sun
+      name: Light
+  - media: "(prefers-color-scheme: dark)"
+    scheme: slate
+    primary: black
+    toggle:
+      icon: lucide/moon
+      name: Dark

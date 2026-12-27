@@ -1,0 +1,42 @@
+{#- The theme's page. A project that overrides main.html extends this file. -#}
+{% extends "base.html" %}
+
+{#- A nav entry may be another site. The browser fetches rel=next ahead: not from there. -#}
+{% block site_meta %}
+  {{ super() | replace('rel="prev" href="http', 'rel="external" href="http') | replace('rel="next" href="http', 'rel="external" href="http') }}
+{% endblock %}
+
+{% block styles %}
+  {{ super() }}
+  <link rel="preload" href="{{ 'assets/folio/fonts/geist-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  {% for name in ["tokens", "layout", "header", "nav", "content", "code", "footer", "home", "print"] %}
+    <link rel="stylesheet" href="{{ ('assets/folio/css/' ~ name ~ '.css') | url }}">
+  {% endfor %}
+{% endblock %}
+
+{#- Nothing from a third party: no web fonts, no analytics. -#}
+{% block fonts %}{% endblock %}
+{% block analytics %}{% endblock %}
+
+{% block tabs %}{% endblock %}
+
+{% block site_nav %}
+  {% include "partials/nav.html" %}
+{% endblock %}
+
+{% block container %}
+  <div class="md-content folio-main" data-md-component="content">
+    {% include "partials/folio/article.html" %}
+  </div>
+  {% if not (page.meta and page.meta.hide and "toc" in page.meta.hide) %}
+    <aside class="folio-toc">
+      {% include "partials/toc.html" %}
+    </aside>
+  {% endif %}
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script src="{{ 'assets/folio/js/folio.js' | url }}"></script>
+  <script src="{{ 'assets/folio/js/zoom.js' | url }}"></script>
+{% endblock %}

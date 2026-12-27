@@ -1,0 +1,236 @@
+/* Menu, "On this page" and breadcrumbs. Selection is a neutral fill. */
+.folio-side {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(15rem, 85vw);
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0 var(--folio-3) var(--folio-6);
+  border: 0;
+  color: var(--text);
+  background: var(--page);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.folio-side:popover-open {
+  box-shadow: 0 0 40px #0006;
+  animation: folio-slide 220ms var(--folio-ease);
+}
+
+.folio-side::backdrop {
+  background: #0008;
+}
+
+@keyframes folio-slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.folio-side__top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--folio-2) 0 var(--folio-2) var(--folio-3);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: var(--page);
+}
+
+.folio-side__top button {
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.folio-side__top svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.folio-nav {
+  font-size: var(--folio-small);
+  line-height: 1.45;
+}
+
+.folio-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-nav > ul > li + li {
+  margin-top: 1px;
+}
+
+.folio-nav ul ul ul {
+  margin-left: var(--folio-3);
+}
+
+.folio-group {
+  display: block;
+  margin-top: var(--folio-6);
+  padding: var(--folio-1) var(--folio-3) var(--folio-2);
+  font-weight: 600;
+}
+
+.folio-nav li:first-child > .folio-group {
+  margin-top: 0;
+}
+
+.folio-nav a {
+  display: block;
+  margin-top: 1px;
+  padding: var(--folio-1) var(--folio-3);
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: color 150ms, background-color 150ms;
+}
+
+.folio-nav a:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-nav a[aria-current="page"] {
+  color: var(--text);
+  font-weight: 500;
+  background: var(--fill);
+}
+
+.folio-nav__links {
+  display: none;
+}
+
+@media screen and (max-width: 63.984375em) {
+  .folio-nav {
+    font-size: 0.7rem;
+  }
+
+  .folio-nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2rem;
+  }
+
+  .folio-nav__links {
+    display: block;
+  }
+
+  .folio-nav > .folio-nav__links {
+    margin-bottom: var(--folio-3);
+    padding-bottom: var(--folio-3);
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .folio-side,
+  .folio-side:popover-open {
+    display: block;
+    grid-column: 1;
+    grid-row: 1;
+    position: sticky;
+    inset: auto;
+    top: var(--folio-header);
+    width: auto;
+    height: auto;
+    max-height: calc(100vh - var(--folio-header));
+    padding: var(--folio-6) var(--folio-3) var(--folio-8) var(--folio-4);
+    background: none;
+    box-shadow: none;
+    animation: none;
+    scrollbar-width: thin;
+  }
+
+  .folio-side--off,
+  .folio-side__top {
+    display: none;
+  }
+}
+
+/* On this page, at the right. */
+.folio-contents {
+  font-size: var(--folio-small);
+  line-height: 1.45;
+}
+
+.folio-contents p {
+  margin: 0 0 var(--folio-2);
+  padding-inline: var(--folio-3);
+  font-weight: 600;
+}
+
+.folio-contents ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-contents ul ul {
+  margin-left: var(--folio-4);
+}
+
+.folio-contents .md-nav__link {
+  display: block;
+  margin: 1px 0 0;
+  padding: var(--folio-1) var(--folio-3);
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  transition: color 150ms, background-color 150ms;
+}
+
+.folio-contents .md-nav__link:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-contents .md-nav__link--active {
+  color: var(--text);
+  background: var(--fill);
+}
+
+/* Breadcrumbs. */
+.folio-path {
+  margin-bottom: var(--folio-3);
+  font-size: var(--folio-small);
+}
+
+.folio-path ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folio-path li + li::before {
+  content: "";
+  display: inline-block;
+  width: 0.25rem;
+  height: 0.25rem;
+  margin: 0 var(--folio-3) 0.05rem var(--folio-2);
+  border: solid var(--muted);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
+}
+
+.folio-path a {
+  color: var(--muted);
+  transition: color 150ms;
+}
+
+.folio-path a:hover {
+  color: var(--text);
+}

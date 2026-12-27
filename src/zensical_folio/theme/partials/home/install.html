@@ -1,0 +1,24 @@
+{#- One command, or one per tool in tabs made of radio buttons: no script needed to switch. -#}
+{% if home.install %}
+  {% set tabs = [{"label": "", "command": home.install}] if home.install is string else home.install %}
+  <section class="folio-section folio-install" aria-labelledby="folio-install">
+    <h2 id="folio-install">{{ words.install }}</h2>
+    <div class="folio-commands">
+      {% if tabs | length > 1 %}
+        {% for t in tabs %}
+          <input type="radio" name="folio-install" id="folio-install-{{ loop.index }}"{% if loop.first %} checked{% endif %}>
+          <label for="folio-install-{{ loop.index }}">{{ t.label }}</label>
+        {% endfor %}
+      {% endif %}
+      {% for t in tabs %}
+        <div class="folio-command">
+          <code tabindex="0"><span aria-hidden="true">$ </span><span data-folio-command>{{ t.command | e }}</span></code>
+          <button type="button" data-folio-copy data-done="{{ words.copied }}" aria-label="{{ words.copy }}" title="{{ words.copy }}" hidden>
+            {% include ".icons/lucide/copy.svg" %}{% include ".icons/lucide/check.svg" %}
+          </button>
+        </div>
+      {% endfor %}
+      <span class="md-visually-hidden" role="status"></span>
+    </div>
+  </section>
+{% endif %}

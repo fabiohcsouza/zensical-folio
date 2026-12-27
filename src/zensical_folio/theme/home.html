@@ -1,0 +1,13 @@
+{#- The home page, from the `home` key of a page's front matter. -#}
+{% extends "main.html" %}
+{% block container %}
+  {% include "partials/folio/words.html" %}
+  {% set home = page.meta.home or {} %}
+  <div class="md-content folio-home" data-md-component="content">
+    <a id="__skip" tabindex="-1"></a>
+    {% include "partials/home/hero.html" %}
+    {% include "partials/home/highlights.html" %}
+    {% include "partials/home/install.html" %}
+    {% if page.content %}<div class="folio-home__body md-typeset">{{ page.content | replace('<pre class="mermaid">', '<pre class="folio-diagram">') }}</div>{% endif %}
+  </div>
+{% endblock %}

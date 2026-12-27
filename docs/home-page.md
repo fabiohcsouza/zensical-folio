@@ -1,0 +1,50 @@
+---
+description: A home page written in front matter, with no HTML.
+---
+
+# Home page
+
+Set `template: home.html` on `docs/index.md`. Every key is optional.
+
+```yaml title="docs/index.md"
+---
+title: My project
+description: What it is, in one line.
+template: home.html
+home:
+  name: My project
+  buttons:
+    - { label: Get started, href: install/ }
+    - { label: GitHub, href: "https://github.com/you/project" }
+  terminal:
+    - "$ my-project --version"
+    - "my-project 1.0.0"
+  highlights:
+    - { icon: lucide/zap, title: Fast, text: One line about it. }
+  install:
+    - { label: uv, command: uv add my-project }
+    - { label: pip, command: pip install my-project }
+---
+```
+
+| Key                | Value                                                                      |
+| ------------------ | -------------------------------------------------------------------------- |
+| `name`             | Big name. The default is `site_name`.                                      |
+| `buttons`          | Two or three `label` and `href`. The first one stands out.                 |
+| `terminal`         | Lines of a terminal block. Lines starting with `$` are commands.           |
+| `picture`          | Instead of `terminal`: `light`, `dark` and `alt`.                          |
+| `highlights`       | List of `icon` (a [Lucide](https://lucide.dev/icons/) name), `title`, `text`. |
+| `highlights_title` | Heading over the highlights.                                               |
+| `install`          | A command, or a list of `label` and `command` shown as tabs (up to four).  |
+
+Text written below the front matter appears after the install block.
+
+## A picture instead of the terminal
+
+```yaml
+home:
+  picture:
+    light: assets/images/light.png
+    dark: assets/images/dark.png
+    alt: The main window
+```

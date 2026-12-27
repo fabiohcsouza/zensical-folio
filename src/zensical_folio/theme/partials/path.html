@@ -1,0 +1,14 @@
+{% include "partials/folio/words.html" %}
+{% if page.ancestors and not (page.meta and page.meta.hide and "path" in page.meta.hide) %}
+  <nav class="folio-path" aria-label="Breadcrumb">
+    <ol>
+      {# An index inside a section is not nav.homepage, but the site's root still is the start. #}
+      <li><a href="{{ (nav.homepage.url if nav.homepage else '.') | url }}">{{ words.start }}</a></li>
+      {% for section in page.ancestors | reverse %}
+        {% set target = section.children | first %}
+        {% if target.children %}{% set target = target.children | first %}{% endif %}
+        <li><a href="{{ target.url | url }}">{{ section.title }}</a></li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

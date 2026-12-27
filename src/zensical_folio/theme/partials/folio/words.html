@@ -1,0 +1,20 @@
+{#- The theme's own words. Everything else comes from the built-in translations. -#}
+{% set pt = config.theme.language in ["pt", "pt-BR"] %}
+{% set words = {
+  "theme": "Tema" if pt else "Theme",
+  "system": "sistema" if pt else "system",
+  "light": "claro" if pt else "light",
+  "dark": "escuro" if pt else "dark",
+  "copy": "Copiar o comando" if pt else "Copy the command",
+  "copied": "Copiado" if pt else "Copied",
+  "install": "Instalação" if pt else "Install",
+  "highlights": "Destaques" if pt else "Highlights",
+  "menu": "Menu",
+  "close": "Fechar" if pt else "Close",
+  "missing": "Página não encontrada" if pt else "Page not found",
+  "missing_text": "Este endereço não leva a lugar nenhum." if pt else "There is nothing at this address.",
+  "home": "Ir para o início" if pt else "Go to the home page",
+  "start": "Início" if pt else "Home",
+  "version": "versão" if pt else "version",
+  "stars": "estrelas" if pt else "stars"
+} %}

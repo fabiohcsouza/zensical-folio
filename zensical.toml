@@ -1,0 +1,53 @@
+# English site. Portuguese: zensical.pt-BR.toml, built after this one.
+[project]
+site_name = "Folio"
+site_url = "https://fabiohcsouza.github.io/zensical-folio/"
+site_description = "A quiet documentation theme for Zensical."
+copyright = "Folio is MIT licensed."
+watch = ["src"]
+exclude_docs = """
+/pt-BR/
+"""
+nav = [
+  { "Home" = "index.md" },
+  { "Get started" = [
+    { "Install" = "install.md" },
+    { "Configure" = "configure.md" },
+    { "Home page" = "home-page.md" },
+    { "Override" = "override.md" },
+    { "Publish" = "publish.md" },
+  ] },
+  { "Writing pages" = [
+    { "Headings and text" = "writing/text.md" },
+    { "Code" = "writing/code.md" },
+    { "Content tabs" = "writing/tabs.md" },
+    { "Tables" = "writing/tables.md" },
+    { "Notes" = "writing/notes.md" },
+    { "Pictures" = "writing/pictures.md" },
+  ] },
+  { "Examples" = [
+    { "Component page" = "examples/component.md" },
+    { "Changelog" = "https://github.com/fabiohcsouza/zensical-folio/blob/master/CHANGELOG.md" },
+  ] },
+]
+
+[project.theme]
+name = "folio"
+custom_dir = "overrides"
+language = "en"
+icon.logo = "lucide/book-open"
+
+[project.extra]
+generator = false
+alternate = [
+  { name = "English", link = "/zensical-folio/", lang = "en" },
+  { name = "Português", link = "/zensical-folio/pt-BR/", lang = "pt-BR" },
+]
+
+[project.extra.folio]
+github = "fabiohcsouza/zensical-folio"
+links = [
+  { name = "Docs", href = "install/" },
+  { name = "Writing", href = "writing/text/" },
+  { name = "Examples", href = "examples/component/" },
+]

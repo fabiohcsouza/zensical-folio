@@ -1,0 +1,25 @@
+@media print {
+  .folio-header,
+  .folio-side,
+  .folio-toc,
+  .folio-step,
+  .folio-onpage,
+  .folio-pager,
+  .folio-actions,
+  .md-code__nav {
+    display: none !important;
+  }
+
+  .md-main__inner.md-grid {
+    display: block;
+  }
+
+  .folio-main {
+    max-width: none;
+    padding: 0;
+  }
+
+  .md-typeset pre > code {
+    white-space: pre-wrap;
+  }
+}

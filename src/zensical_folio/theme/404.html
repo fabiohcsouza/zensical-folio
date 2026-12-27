@@ -1,0 +1,11 @@
+{% extends "main.html" %}
+{% block container %}
+  {% include "partials/folio/words.html" %}
+  <div class="md-content folio-main" data-md-component="content">
+    <article class="md-content__inner md-typeset">
+      <h1>{{ words.missing }}</h1>
+      <p>{{ words.missing_text }}</p>
+      <p><a href="{{ '.' | url }}">{{ words.home }}</a></p>
+    </article>
+  </div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% set media = home.picture or home.terminal %}
+<section class="folio-hero{% if media %} folio-hero--media{% endif %}">
+  <div class="folio-hero__text">
+    <h1>{{ home.name or config.site_name }}</h1>
+    {% if page.meta.description %}<p>{{ page.meta.description | e }}</p>{% endif %}
+    {% if home.buttons %}
+      <div class="folio-actions">
+        {% for b in home.buttons %}
+          <a class="folio-button{% if loop.first %} folio-button--primary{% endif %}" href="{{ b.href if '//' in b.href else b.href | url }}">{{ b.label }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+  {% if home.terminal %}
+    <pre class="folio-terminal" tabindex="0"><code>{% for line in home.terminal %}<span{% if line[:2] == "$ " %} class="folio-terminal__cmd"{% endif %}>{{ line | e }}
+</span>{% endfor %}</code></pre>
+  {% elif home.picture %}
+    <figure class="folio-picture md-typeset">
+      {% set light = home.picture.light %}
+      {% set dark = home.picture.dark or light %}
+      <img class="folio-only-light" src="{{ light | url }}" alt="{{ home.picture.alt | e }}">
+      <img class="folio-only-dark" src="{{ dark | url }}" alt="{{ home.picture.alt | e }}">
+    </figure>
+  {% endif %}
+</section>

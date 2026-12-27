@@ -1,0 +1,33 @@
+{#- Breadcrumbs, title, lead, the page and its two pagers. -#}
+{% include "partials/path.html" %}
+<article class="md-content__inner md-typeset">
+  <a id="__skip" tabindex="-1"></a>
+  {% set pager %}
+    {% if page.previous_page or page.next_page %}
+      <nav class="folio-step" aria-label="{{ lang.t('footer') }}">
+        {% for p, label, icon in [(page.previous_page, lang.t("footer.previous"), "arrow-left"), (page.next_page, lang.t("footer.next"), "arrow-right")] %}
+          {% if p and "//" not in p.url %}
+            <a href="{{ p.url | url }}" title="{{ label }}: {{ p.title | e }}" aria-label="{{ label }}: {{ p.title | e }}">{% include ".icons/lucide/" ~ icon ~ ".svg" %}</a>
+          {% endif %}
+        {% endfor %}
+      </nav>
+    {% endif %}
+  {% endset %}
+  {% set under %}
+    {% if page.meta and page.meta.description %}<p class="folio-lead">{{ page.meta.description | e }}</p>{% endif %}
+    {% set toc = page.toc %}
+    {% set first = toc | first %}
+    {% if first and first.level == 1 %}{% set toc = first.children %}{% endif %}
+    {% if toc and not (page.meta and page.meta.hide and "toc" in page.meta.hide) %}
+      <details class="folio-onpage">
+        <summary>{{ lang.t("toc") }}</summary>
+        <ul>{% for item in toc %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}</ul>
+      </details>
+    {% endif %}
+  {% endset %}
+  {% set body %}{% block content %}{% include "partials/content.html" %}{% endblock %}{% endset %}
+  {#- Mermaid would be fetched from unpkg.com: its blocks stay plain code. -#}
+  {% set body = body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') %}
+  {{ pager }}
+  {{ body | replace("</h1>", "</h1>" ~ under) }}
+</article>

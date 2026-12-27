@@ -1,0 +1,15 @@
+{#- A project replaces this file in its custom_dir to draw its own highlight area. -#}
+{% if home.highlights %}
+  <section class="folio-section" aria-labelledby="folio-highlights">
+    <h2 id="folio-highlights">{{ home.highlights_title or words.highlights }}</h2>
+    <ul class="folio-highlights">
+      {% for h in home.highlights %}
+        <li>
+          {% if h.icon %}<span class="folio-highlights__icon" aria-hidden="true">{% include ".icons/" ~ h.icon ~ ".svg" %}</span>{% endif %}
+          <h3>{{ h.title }}</h3>
+          <p>{{ h.text }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

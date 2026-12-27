@@ -1,0 +1,106 @@
+/* Page grid: menu at the left edge, contents at the right, text in the middle. */
+body {
+  background: var(--page);
+  font-variant-numeric: tabular-nums;
+  scrollbar-color: #8885 transparent;
+}
+
+body :is(a, button, label, summary, input, [tabindex="0"]):focus-visible,
+body :is(a, button, label, summary).focus-visible,
+body input.focus-visible + label,
+body input:focus-visible + label {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: var(--folio-radius-s);
+}
+
+.md-main__inner.md-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 1fr;
+  align-items: start;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.folio-main {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: calc(var(--folio-column) + 2 * var(--folio-6));
+  min-width: 0;
+  margin-inline: auto;
+  padding: var(--folio-8) var(--folio-6) var(--folio-6);
+}
+
+.folio-toc {
+  display: none;
+}
+
+.folio-footer__inner {
+  grid-column: 1;
+}
+
+@media screen and (min-width: 64em) {
+  .md-main__inner.md-grid {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  .folio-main {
+    grid-column: 2;
+  }
+
+  /* A page without a menu keeps the column in the middle of the window. */
+  .md-main__inner:has(> .folio-side--off) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .md-main__inner:has(> .folio-side--off) .folio-main {
+    grid-column: 1;
+  }
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-main__inner.md-grid {
+    grid-template-columns: 13rem minmax(0, 1fr) 13rem;
+  }
+
+  .folio-toc {
+    display: block;
+    grid-column: 3;
+    grid-row: 1;
+    position: sticky;
+    top: var(--folio-header);
+    max-height: calc(100vh - var(--folio-header));
+    overflow-y: auto;
+    padding: var(--folio-8) var(--folio-4) var(--folio-6) 0;
+  }
+
+  .md-main__inner:has(> .folio-side--off) {
+    grid-template-columns: 13rem minmax(0, 1fr) 13rem;
+  }
+
+  .md-main__inner:has(> .folio-side--off) .folio-main {
+    grid-column: 2;
+  }
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  *,
+  ::before,
+  ::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

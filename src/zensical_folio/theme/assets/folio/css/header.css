@@ -1,0 +1,345 @@
+/* One thin bar over the whole window. */
+.folio-header.md-header {
+  color: var(--text);
+  background: color-mix(in srgb, var(--page) 90%, transparent);
+  backdrop-filter: blur(12px) saturate(1.4);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+.folio-header .md-header__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--folio-1);
+  height: var(--folio-header);
+  margin: 0;
+  padding: 0 var(--folio-4);
+}
+
+.folio-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--folio-2);
+  padding: var(--folio-1) var(--folio-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.folio-brand :is(img, svg) {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+}
+
+.folio-brand svg[viewBox]:not([stroke]) {
+  fill: currentcolor;
+}
+
+.folio-brand svg.lucide {
+  fill: none;
+}
+
+.folio-links {
+  display: flex;
+  gap: var(--folio-1);
+  margin-left: var(--folio-4);
+}
+
+.folio-links a {
+  padding: var(--folio-1) var(--folio-3);
+  border-radius: var(--folio-radius-s);
+  font-size: var(--folio-small);
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 150ms, background-color 150ms;
+}
+
+.folio-links a:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-space {
+  flex: 1;
+}
+
+.folio-header .md-header__button:not([hidden]) {
+  display: inline-grid;
+  flex: none;
+  place-content: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin: 0;
+  padding: 0;
+  border-radius: var(--folio-radius-s);
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+  transition: color 150ms, background-color 150ms, transform 150ms var(--folio-ease);
+}
+
+.folio-header .md-header__button:hover {
+  color: var(--text);
+  background: var(--fill);
+  opacity: 1;
+}
+
+.folio-header .md-header__button:active {
+  transform: scale(0.94);
+}
+
+.folio-header .md-header__button svg {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.folio-header .folio-burger:not([hidden]) {
+  display: none;
+}
+
+.folio-header .md-header__option,
+.folio-header .md-search {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.folio-langs {
+  position: relative;
+}
+
+.folio-langs summary::-webkit-details-marker {
+  display: none;
+}
+
+.folio-langs ul {
+  position: absolute;
+  top: 2rem;
+  right: 0;
+  margin: 0;
+  padding: var(--folio-1);
+  border-radius: var(--folio-radius);
+  background: var(--surface);
+  box-shadow: 0 6px 24px #0003;
+  list-style: none;
+  font-size: var(--folio-small);
+}
+
+.folio-langs a {
+  display: block;
+  padding: var(--folio-2) var(--folio-4);
+  border-radius: var(--folio-radius-s);
+  white-space: nowrap;
+}
+
+.folio-langs a:hover {
+  background: var(--fill);
+}
+
+/* Search button, with the shortcut the built-in styles draw after it. */
+.folio-header .md-search__button {
+  margin: 0 var(--folio-2) 0 0;
+  border-radius: var(--folio-radius-s);
+  cursor: pointer;
+}
+
+@media screen and (min-width: 45em) {
+  .folio-header .md-search__button {
+    width: 11rem;
+    height: 1.6rem;
+    border: 0;
+    font-size: var(--folio-small);
+    color: var(--muted);
+    background: var(--fill);
+    transition: color 150ms;
+  }
+
+  .folio-header .md-search__button:is(:hover, :focus) {
+    color: var(--text);
+    background: var(--fill);
+  }
+
+  .folio-header .md-search__button::before {
+    top: 0.42rem;
+    width: 0.7rem;
+    height: 0.7rem;
+  }
+
+  .folio-header .md-search__button::after {
+    top: 0.22rem;
+    right: 0.25rem;
+    padding: 0 var(--folio-2);
+    border-radius: 4px;
+    font-family: var(--md-code-font-family);
+    font-size: 0.55rem;
+    line-height: 1.1rem;
+    background: var(--page);
+  }
+}
+
+@media screen and (max-width: 63.984375em) {
+  .folio-header .folio-burger:not([hidden]) {
+    display: inline-grid;
+  }
+
+  .folio-links {
+    display: none;
+  }
+}
+
+/* Phones: 40px targets. */
+@media screen and (max-width: 44.984375em) {
+  .folio-header .md-header__inner {
+    gap: 0;
+    padding: 0 var(--folio-2);
+  }
+
+  .folio-header .md-header__button:not([hidden]),
+  .folio-header .folio-burger:not([hidden]),
+  .folio-header .md-search__button {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .folio-brand {
+    min-width: 0;
+    min-height: 2rem;
+    flex: 0 1 auto;
+  }
+
+  .folio-brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .folio-header .md-search__button {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 0;
+    color: var(--muted);
+    background: none;
+  }
+
+  .folio-header .md-search__button::after {
+    display: none;
+  }
+
+  .folio-header .md-search__button::before {
+    top: 0.6rem;
+    left: 0.6rem;
+    width: 0.8rem;
+    height: 0.8rem;
+  }
+}
+
+/* The search dialog lives in a shadow root, where its own blur never reaches
+   the page: fade the page behind it while it holds the focus. */
+body:has(> div:not([data-md-component], .md-container):focus-within) > :is(.md-header, .md-container) {
+  opacity: 0.04;
+}
+
+/* The repository and the package, beside the search. */
+.folio-repos,
+.folio-nav__repos {
+  display: flex;
+  flex: none;
+  gap: var(--folio-1);
+}
+
+.folio-nav__repos {
+  display: none;
+}
+
+.folio-repo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--folio-3);
+  min-width: 1.6rem;
+  height: 1.6rem;
+  padding: 0 var(--folio-2);
+  border-radius: var(--folio-radius-s);
+  font-size: 0.6rem;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 150ms, background-color 150ms;
+}
+
+.folio-repo:hover {
+  color: var(--text);
+  background: var(--fill);
+}
+
+.folio-repo > svg {
+  flex: none;
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+/* The brand mark is a shape; the other icons are lines. */
+.folio-repo > svg:not(.lucide) {
+  fill: currentcolor;
+}
+
+.folio-repo > svg.lucide {
+  fill: none;
+  stroke: currentcolor;
+}
+
+.folio-facts,
+.folio-facts > span {
+  display: inline-flex;
+  align-items: center;
+}
+
+.folio-facts {
+  gap: var(--folio-3);
+}
+
+.folio-facts > span {
+  gap: 0.15rem;
+}
+
+.folio-facts svg {
+  width: 0.6rem;
+  height: 0.6rem;
+  fill: none;
+  stroke: currentcolor;
+}
+
+.folio-header .md-search {
+  flex: none;
+}
+
+/* Narrow windows: the numbers go first. */
+@media screen and (max-width: 69.984375em) {
+  .folio-header .folio-facts {
+    display: none;
+  }
+}
+
+/* Phones: the icons move into the menu. */
+@media screen and (max-width: 44.984375em) {
+  .folio-header .folio-repos {
+    display: none;
+  }
+
+  .folio-nav__repos {
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: var(--folio-4);
+    padding-top: var(--folio-3);
+    border-top: 1px solid var(--line);
+  }
+
+  .folio-nav .folio-repo {
+    min-width: 2rem;
+    min-height: 2rem;
+    height: 2rem;
+    margin: 0;
+  }
+}

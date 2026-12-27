@@ -1,0 +1,84 @@
+"""Build a small project with the theme and check what comes out."""
+
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import zensical_folio
+
+THEME = Path(zensical_folio.theme.__file__).parent
+# A URL a browser would fetch on its own: src, a stylesheet or preload link, url(), fetch().
+FETCHED = re.compile(
+    r"""(?:\bsrc=["']?|<link\b[^>]*rel=["']?(?:stylesheet|preload|preconnect)[^>]*href=["']?"""
+    r"""|\burl\(\s*["']?|\bfetch\(\s*["']|@import\s+["'])(?:https?:)?//""",
+    re.IGNORECASE,
+)
+
+CONFIG = """
+[project]
+site_name = "Check"
+site_url = "https://example.github.io/check/"
+repo_url = "https://github.com/example/check"
+
+nav = [{ "Home" = "index.md" }, { "Changelog" = "https://example.com/changelog" }]
+
+[project.theme]
+name = "folio"
+custom_dir = "overrides"
+
+[project.extra.folio]
+github = "example/check"
+pypi = "check"
+"""
+
+PAGE = """---
+description: A lead line.
+---
+
+# Title
+
+```mermaid
+graph TD; a --> b
+```
+"""
+
+
+def build(root: Path) -> Path:
+    (root / "docs").mkdir()
+    (root / "zensical.toml").write_text(CONFIG, encoding="utf-8")
+    partial = root / "overrides" / "partials" / "folio" / "facts.html"
+    partial.parent.mkdir(parents=True)
+    partial.write_text('{% set facts = {"stars": "1.2k"} %}', encoding="utf-8")
+    (root / "docs" / "index.md").write_text(PAGE, encoding="utf-8")
+    subprocess.run(
+        [sys.executable, "-m", "zensical", "build", "--strict"], cwd=root, check=True, timeout=300
+    )
+    return root / "site"
+
+
+def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Path) -> None:
+    site = build(tmp_path)
+    # Zensical copies the whole theme folder: no Python may sit in it.
+    assert not [*site.rglob("*.py*"), *site.rglob("__pycache__")]
+    for asset in THEME.joinpath("assets").rglob("*"):
+        if asset.is_file():
+            assert (site / asset.relative_to(THEME)).is_file(), asset
+
+    page = (site / "index.html").read_text(encoding="utf-8")
+    assert "assets/folio/css/tokens.css" in page
+    assert '<p class="folio-lead">A lead line.</p>' in page
+    # Neither of the two things that make the built-in script call another server.
+    assert 'data-md-component="source"' not in page
+    assert 'class="mermaid"' not in page
+    assert 'href="https://github.com/example/check"' in page
+    assert 'href="https://pypi.org/project/check/"' in page
+    assert "1.2k" in page
+    # The next page of the menu is another site: no prefetch, no pager entry.
+    assert 'rel="next" href="http' not in page
+    assert "folio-pager__next" not in page
+
+    ours = [*site.rglob("*.html"), *site.joinpath("assets", "folio").rglob("*.[cj]*s")]
+    for file in ours:
+        found = FETCHED.search(file.read_text(encoding="utf-8"))
+        assert not found, f"{file}: {found.group()}"

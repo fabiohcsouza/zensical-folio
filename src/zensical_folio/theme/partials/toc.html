@@ -1,0 +1,23 @@
+{#- "On this page". The class names and data attribute let the built-in script follow the scroll. -#}
+{% import "partials/language.html" as lang with context %}
+{% set title = lang.t("toc") %}
+{% if config.mdx_configs.toc and config.mdx_configs.toc.title %}
+  {% set title = config.mdx_configs.toc.title %}
+{% endif %}
+{% set toc = page.toc %}
+{% set first = toc | first %}
+{% if first and first.level == 1 %}{% set toc = first.children %}{% endif %}
+{% macro items(list) %}
+  {% for item in list %}
+    <li class="md-nav__item">
+      <a href="{{ item.url }}" class="md-nav__link">{{ item.title }}</a>
+      {% if item.children %}<ul>{{ items(item.children) }}</ul>{% endif %}
+    </li>
+  {% endfor %}
+{% endmacro %}
+{% if toc %}
+  <nav class="folio-contents" aria-label="{{ title | e }}">
+    <p>{{ title }}</p>
+    <ul data-md-component="toc">{{ items(toc) }}</ul>
+  </nav>
+{% endif %}
