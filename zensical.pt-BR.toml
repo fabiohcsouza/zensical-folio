@@ -9,6 +9,7 @@ site_dir = "site/pt-BR"
 nav = [
   { "Início" = "index.md" },
   { "Primeiros passos" = [{ "Instalação" = "install.md" }] },
+  { "Projeto" = [{ "Sobre" = "about.md" }] },
 ]
 
 [project.theme]
@@ -26,4 +27,4 @@ alternate = [
 [project.extra.folio]
 github = "fabiohcsouza/zensical-folio"
 pypi = "zensical-folio"
-links = [{ name = "Instalação", href = "install/" }]
+links = [{ name = "Instalação", href = "install/" }, { name = "Sobre", href = "about/" }]

@@ -4,36 +4,66 @@ description: Admonitions, shown as a neutral fill with an icon.
 
 # Notes
 
-!!! note
+## Types
 
-    Something worth knowing before going on.
+=== "Preview"
 
-!!! tip "A shorter way"
+    !!! note
 
-    A title of your own replaces the type's name.
+        Something worth knowing before going on.
 
-!!! warning
+    !!! tip "A shorter way"
 
-    Something that can go wrong.
+        A title of your own replaces the type's name.
 
-!!! danger "This deletes data"
+    !!! warning
 
-    Something that cannot be undone.
+        Something that can go wrong.
 
-??? info "Folded"
+    !!! danger "This deletes data"
 
-    Starts closed. Click the title to read it.
+        Something that cannot be undone.
 
-???+ example "Open"
+=== "Code"
 
-    Starts open, and can be closed.
+    ```markdown
+    !!! note
 
-```markdown
-!!! warning "Title"
+        Something worth knowing before going on.
 
-    Body, indented by four spaces.
+    !!! tip "A shorter way"
 
-??? info "Folded"
+        A title of your own replaces the type's name.
 
-    Body.
-```
+    !!! warning
+
+        Something that can go wrong.
+
+    !!! danger "This deletes data"
+
+        Something that cannot be undone.
+    ```
+
+## Folded
+
+=== "Preview"
+
+    ??? info "Folded"
+
+        Starts closed. Click the title to read it.
+
+    ???+ example "Open"
+
+        Starts open, and can be closed.
+
+=== "Code"
+
+    ```markdown
+    ??? info "Folded"
+
+        Starts closed. Click the title to read it.
+
+    ???+ example "Open"
+
+        Starts open, and can be closed.
+    ```

@@ -8,40 +8,64 @@ Tabs with the same label switch together, on this page and on the others.
 
 ## Install
 
-=== "uv"
+=== "Preview"
 
-    ```bash
-    uv add my-project
-    ```
+    === "uv"
 
-=== "pip"
+        ```bash
+        uv add my-project
+        ```
 
-    ```bash
-    pip install my-project
-    ```
+    === "pip"
+
+        ```bash
+        pip install my-project
+        ```
+
+=== "Code"
+
+    ````markdown
+    === "uv"
+
+        ```bash
+        uv add my-project
+        ```
+
+    === "pip"
+
+        ```bash
+        pip install my-project
+        ```
+    ````
 
 ## Run
 
-=== "uv"
+=== "Preview"
 
-    ```bash
-    uv run my-project
-    ```
+    === "uv"
 
-=== "pip"
+        ```bash
+        uv run my-project
+        ```
 
-    ```bash
-    my-project
-    ```
+    === "pip"
 
-## The Markdown
+        ```bash
+        my-project
+        ```
 
-```markdown
-=== "uv"
+=== "Code"
 
-    Text for uv, indented by four spaces.
+    ````markdown
+    === "uv"
 
-=== "pip"
+        ```bash
+        uv run my-project
+        ```
 
-    Text for pip.
-```
+    === "pip"
+
+        ```bash
+        my-project
+        ```
+    ````

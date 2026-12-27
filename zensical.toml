@@ -12,22 +12,49 @@ nav = [
   { "Home" = "index.md" },
   { "Get started" = [
     { "Install" = "install.md" },
-    { "Configure" = "configure.md" },
+    { "Getting started" = "getting-started.md" },
+  ] },
+  { "Guides" = [
     { "Home page" = "home-page.md" },
     { "Override" = "override.md" },
     { "Publish" = "publish.md" },
   ] },
-  { "Writing pages" = [
-    { "Headings and text" = "writing/text.md" },
-    { "Code" = "writing/code.md" },
-    { "Content tabs" = "writing/tabs.md" },
-    { "Tables" = "writing/tables.md" },
-    { "Notes" = "writing/notes.md" },
-    { "Pictures" = "writing/pictures.md" },
+  { "Reference" = [
+    { "Configure" = "configure.md" },
+    { "Standard pages" = "standard-pages.md" },
+  ] },
+  { "Components" = [
+    { "All components" = "writing/index.md" },
+    { "Text" = [
+      { "Headings and text" = "writing/text.md" },
+      { "Code" = "writing/code.md" },
+      { "Tables" = "writing/tables.md" },
+      { "Notes" = "writing/notes.md" },
+    ] },
+    { "Layout" = [
+      { "Content tabs" = "writing/tabs.md" },
+      { "Buttons and cards" = "writing/components.md" },
+    ] },
+    { "Media" = [
+      { "Pictures" = "writing/pictures.md" },
+      { "Diagrams" = "writing/diagrams.md" },
+    ] },
   ] },
   { "Examples" = [
+    { "Library home" = "examples/home-app.md" },
+    { "Install" = "examples/install.md" },
+    { "Getting started" = "examples/getting-started.md" },
+    { "Guide" = "examples/guide.md" },
+    { "API" = "examples/api.md" },
+    { "Command line" = "examples/cli.md" },
+    { "Troubleshooting" = "examples/troubleshooting.md" },
+    { "Migration" = "examples/migration.md" },
+    { "About" = "examples/about.md" },
     { "Component page" = "examples/component.md" },
-    { "Changelog" = "https://github.com/fabiohcsouza/zensical-folio/blob/master/CHANGELOG.md" },
+  ] },
+  { "Project" = [
+    { "Changelog" = "changelog.md" },
+    { "About" = "about.md" },
   ] },
 ]
 
@@ -46,8 +73,10 @@ alternate = [
 [project.extra.folio]
 github = "fabiohcsouza/zensical-folio"
 pypi = "zensical-folio"
+mermaid = "assets/js/mermaid.min.js"
 links = [
   { name = "Docs", href = "install/" },
-  { name = "Writing", href = "writing/text/" },
-  { name = "Examples", href = "examples/component/" },
+  { name = "Components", href = "writing/" },
+  { name = "Examples", href = "examples/home-app/" },
+  { name = "About", href = "about/" },
 ]

@@ -233,6 +233,14 @@ html:root {
   --md-code-hl-variable-color: var(--text);
   --md-code-hl-generic-color: var(--muted);
   --md-code-hl-comment-color: var(--hl-comment);
+  --md-mermaid-node-fg-color: transparent; /* diagram boxes are a fill, no border */
+  /* Sequence diagrams also paint text and lines with that colour: keep those. */
+  --md-mermaid-sequence-label-fg-color: var(--text);
+  --md-mermaid-sequence-actorman-line-color: var(--text);
+  --md-mermaid-sequence-number-bg-color: var(--text);
+  --md-mermaid-sequence-number-fg-color: var(--page);
+  --md-mermaid-sequence-loop-border-color: var(--muted);
+  --md-mermaid-sequence-actor-bg-color: var(--md-mermaid-node-bg-color);
 }
 
 ::selection {

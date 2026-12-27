@@ -8,43 +8,102 @@ Every block has a copy button. Long lines scroll inside the block.
 
 ## A language and a title
 
-```python title="hello.py"
-from dataclasses import dataclass
+=== "Preview"
+
+    ```python title="hello.py"
+    from dataclasses import dataclass
 
 
-@dataclass
-class Greeting:
-    name: str = "world"
+    @dataclass
+    class Greeting:
+        name: str = "world"
 
-    def __str__(self) -> str:
-        return f"hello, {self.name}"  # a comment
+        def __str__(self) -> str:
+            return f"hello, {self.name}"  # a comment
 
 
-print(Greeting())
-```
+    print(Greeting())
+    ```
+
+=== "Code"
+
+    ````markdown
+    ```python title="hello.py"
+    from dataclasses import dataclass
+
+
+    @dataclass
+    class Greeting:
+        name: str = "world"
+
+        def __str__(self) -> str:
+            return f"hello, {self.name}"  # a comment
+
+
+    print(Greeting())
+    ```
+    ````
 
 ## Line numbers and marked lines
 
-```toml linenums="1" hl_lines="3"
-[project]
-site_name = "My project"
-site_url = "https://example.github.io/my-project/"
-site_description = "A description long enough to pass the edge, so that the block scrolls sideways."
-```
+=== "Preview"
+
+    ```toml linenums="1" hl_lines="3"
+    [project]
+    site_name = "My project"
+    site_url = "https://example.github.io/my-project/"
+    site_description = "A description long enough to pass the edge, so that the block scrolls sideways."
+    ```
+
+=== "Code"
+
+    ````markdown
+    ```toml linenums="1" hl_lines="3"
+    [project]
+    site_name = "My project"
+    site_url = "https://example.github.io/my-project/"
+    site_description = "A description long enough to pass the edge, so that the block scrolls sideways."
+    ```
+    ````
 
 ## Terminal
 
-```bash
-uv run zensical build --strict
-```
+=== "Preview"
 
-```text
-Build started
-+ /
-+ /install/
-Build finished
-```
+    ```bash
+    uv run zensical build --strict
+    ```
+
+    ```text
+    Build started
+    + /
+    + /install/
+    Build finished
+    ```
+
+=== "Code"
+
+    ````markdown
+    ```bash
+    uv run zensical build --strict
+    ```
+
+    ```text
+    Build started
+    + /
+    + /install/
+    Build finished
+    ```
+    ````
 
 ## Inside a line
 
-Call `#!python print(Greeting())` to see it.
+=== "Preview"
+
+    Call `#!python print(Greeting())` to see it.
+
+=== "Code"
+
+    ```markdown
+    Call `#!python print(Greeting())` to see it.
+    ```

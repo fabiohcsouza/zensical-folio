@@ -32,8 +32,8 @@ It can read `home`, the front matter of the page:
 
 ```html title="overrides/partials/home/highlights.html"
 <section class="folio-section">
-  <h2>Supported codecs</h2>
-  <p>{{ home.codecs | join(", ") }}</p>
+  <h2>Supported formats</h2>
+  <p>{{ home.formats | join(", ") }}</p>
 </section>
 ```
 

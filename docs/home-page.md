@@ -33,9 +33,12 @@ home:
 | Key                | Value                                                                      |
 | ------------------ | -------------------------------------------------------------------------- |
 | `name`             | Big name. The default is `site_name`.                                      |
-| `buttons`          | Two or three `label` and `href`. The first one stands out.                 |
+| `buttons`          | Two or three `label`, `href` and optional `icon`. The first one stands out.  |
 | `terminal`         | Lines of a terminal block. Lines starting with `$` are commands.           |
+| `sidebar`          | `true`: keep the menu beside the home, as on the other pages.              |
+| `code`             | `true`: the page's first code block moves to the top and types itself. Ignored with `terminal` or a picture. |
 | `picture`          | Instead of `terminal`: `light`, `dark` and `alt`.                          |
+| `pictures`         | Instead of `terminal`: a slideshow. List of `light`, `dark`, `alt`, `caption`. |
 | `highlights`       | List of `icon` (a [Lucide](https://lucide.dev/icons/) name), `title`, `text`. |
 | `highlights_title` | Heading over the highlights.                                               |
 | `install`          | A command, or a list of `label` and `command` shown as tabs (up to four).  |
@@ -54,3 +57,17 @@ home:
     dark: assets/images/dark.png
     alt: The main window
 ```
+
+## A slideshow
+
+```yaml
+home:
+  pictures:
+    - light: assets/images/main-light.png
+      dark: assets/images/main-dark.png
+      alt: The main window
+      caption: The main window.
+    - { light: assets/images/settings.png, alt: The settings }
+```
+
+The reader moves with the arrows, the dots, the keyboard or a swipe. It never moves by itself.

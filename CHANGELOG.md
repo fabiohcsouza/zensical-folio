@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.0.7
+
+- A closed collapsible block had less space under its title than over it.
+- Shell blocks color commands the highlighter does not know, such as `uv add my-app`.
+- `home.sidebar: true` keeps the menu beside a home page.
+- `home.code: true` puts the page's first code block at the top, typed like the terminal.
+- Home buttons take an `icon`.
+- Slideshow of pictures: `home.pictures` on the home page, `<div class="folio-slides">` in a
+  page. Arrows, dots, keyboard and swipe; no autoplay.
+- Mermaid diagrams: boxes are a fill without a border. Divider lines inside class diagram boxes
+  are gone with it.
+- Buttons and card grids in a page: filled, without borders. The primary button's text was
+  invisible in dark mode.
+
 ## 0.0.6
 
 - `extra.folio.mermaid`: path to your own copy of Mermaid, so diagrams are drawn without a

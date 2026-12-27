@@ -7,11 +7,12 @@ description: A workflow for GitHub Pages.
 This workflow builds the site on every push to `master` and once a week, so the release,
 stars and forks stay current. Set Pages to "GitHub Actions" in the repository's settings.
 
-```text
-push or schedule ──> facts ──> zensical build ──> Pages artifact ──> deploy
-                     release,  site/
-                     stars,
-                     forks
+```mermaid
+flowchart LR
+  push[Push or schedule] --> facts["Facts: release, stars, forks"]
+  facts --> build[zensical build]
+  build --> artifact[Pages artifact]
+  artifact --> deploy[Deploy]
 ```
 
 ```yaml title=".github/workflows/docs.yml"

@@ -135,3 +135,31 @@ def test_home_terminal_hides_text_only_through_an_animation() -> None:
     assert "animation: folio-type" in home
     assert home.count("visibility: hidden") == 1  # keyframe only: without animation, all shows
     assert "animation: none !important" in (css / "appearance.css").read_text(encoding="utf-8")
+
+
+def test_diagram_colours_that_paint_text_stay_readable() -> None:
+    css = (THEME / "assets/folio/css/tokens.css").read_text(encoding="utf-8")
+    assert "--md-mermaid-node-fg-color: transparent;" in css
+    assert "--md-mermaid-sequence-number-bg-color: var(--text);" in css
+    assert "--md-mermaid-sequence-number-fg-color: var(--page);" in css
+    assert "--md-mermaid-sequence-label-fg-color: var(--text);" in css
+
+
+def test_home_pictures_become_a_slideshow(tmp_path: Path) -> None:
+    site = build(tmp_path)
+    home = (THEME / "partials/home/hero.html").read_text(encoding="utf-8")
+    assert "home.pictures" in home and "folio-slides" in home
+    assert (site / "assets/folio/js/slides.js").is_file()
+    assert "assets/folio/js/slides.js" in (site / "index.html").read_text(encoding="utf-8")
+
+
+def test_home_code_moves_the_first_block_to_the_hero() -> None:
+    home = (THEME / "home.html").read_text(encoding="utf-8")
+    hero = (THEME / "partials/home/hero.html").read_text(encoding="utf-8")
+    assert "home.code" in home and "folio-terminal" in hero and "data-painted" in hero
+
+
+def test_home_with_sidebar_keeps_the_menu() -> None:
+    home = (THEME / "home.html").read_text(encoding="utf-8")
+    css = (THEME / "assets/folio/css/home.css").read_text(encoding="utf-8")
+    assert "folio-home--sidebar" in home and ":not(.folio-home--sidebar)" in css
