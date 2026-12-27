@@ -12,10 +12,15 @@ nav = [
   { "Home" = "index.md" },
   { "Get started" = [
     { "Install" = "install.md" },
-    { "Configure" = "configure.md" },
+    { "Getting started" = "getting-started.md" },
+  ] },
+  { "Guides" = [
     { "Home page" = "home-page.md" },
     { "Override" = "override.md" },
     { "Publish" = "publish.md" },
+  ] },
+  { "Reference" = [
+    { "Configure" = "configure.md" },
     { "Standard pages" = "standard-pages.md" },
   ] },
   { "Components" = [
@@ -47,7 +52,10 @@ nav = [
     { "About" = "examples/about.md" },
     { "Component page" = "examples/component.md" },
   ] },
-  { "Changelog" = "changelog.md" },
+  { "Project" = [
+    { "Changelog" = "changelog.md" },
+    { "About" = "about.md" },
+  ] },
 ]
 
 [project.theme]

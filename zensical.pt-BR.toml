@@ -9,6 +9,7 @@ site_dir = "site/pt-BR"
 nav = [
   { "Início" = "index.md" },
   { "Primeiros passos" = [{ "Instalação" = "install.md" }] },
+  { "Projeto" = [{ "Sobre" = "about.md" }] },
 ]
 
 [project.theme]
