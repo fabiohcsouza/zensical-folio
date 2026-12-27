@@ -26,4 +26,4 @@ alternate = [
 [project.extra.folio]
 github = "fabiohcsouza/zensical-folio"
 pypi = "zensical-folio"
-links = [{ name = "Documentação", href = "install/" }]
+links = [{ name = "Instalação", href = "install/" }]
