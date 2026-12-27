@@ -199,6 +199,49 @@
     }
   });
 
+  // Before typing, the panel lists the pages in the menu's order; typing shows the results.
+  const pages = (root, input) => {
+    const menu = document.querySelector('.folio-nav > ul:not(.folio-nav__links)');
+    if (!menu) return;
+    const list = document.createElement('nav');
+    list.dataset.folio = '';
+    list.setAttribute('aria-label', input.placeholder);
+    const copy = menu.cloneNode(true);
+    // The menu's addresses are relative to this page: make them whole, outside its document.
+    for (const link of copy.querySelectorAll('a')) link.href = link.href;
+    list.append(copy);
+    root.querySelector('nav[data-folio]')?.remove();
+    input.parentElement.parentElement.after(list);
+    if (root.querySelector('style[data-folio]')) return;
+    const style = document.createElement('style');
+    style.dataset.folio = '';
+    const empty = 'div:has(> div > input:placeholder-shown)';
+    style.textContent = `
+      nav[data-folio] { display: none; flex: 1; min-height: 0; overflow-y: auto; padding: .5rem; }
+      ${empty} ~ nav[data-folio] { display: block; }
+      ${empty} + nav[data-folio] ~ div { display: none; }
+      nav[data-folio] ul { margin: 0; padding: 0; list-style: none; }
+      nav[data-folio] ul ul ul { padding-left: .6rem; }
+      nav[data-folio] span { display: block; padding: .6rem .6rem .2rem; font-size: .6rem; color: var(--muted); }
+      nav[data-folio] a { display: block; padding: .4rem .6rem; border-radius: .4rem; font-size: .7rem; color: var(--text); text-decoration: none; }
+      nav[data-folio] a:is(:hover, :focus-visible) { background: var(--fill); }
+      nav[data-folio] a[aria-current] { font-weight: 700; }
+      nav[data-folio] a { outline: 0 !important; }
+      /* No borders in the panel: its fill already sets it apart. */
+      dialog > div:last-child, dialog > div:last-child > div + div, ${empty},
+      div:has(> div > input) { border: 0 !important; }`;
+    root.append(style);
+    root.addEventListener('keydown', (event) => {
+      const field = root.querySelector('input[name=search]');
+      const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+      if (!step || field.value) return;
+      const stops = [field, ...root.querySelectorAll('nav[data-folio] a')];
+      event.preventDefault();
+      event.stopPropagation();
+      stops[(stops.indexOf(root.activeElement) + step + stops.length) % stops.length].focus();
+    }, true);
+  };
+
   // The search box is in English only: give it the word of its button, in the page's language.
   document.addEventListener('focusin', ({ target }) => {
     const input = target.shadowRoot?.querySelector('input[name=search]');
@@ -206,5 +249,6 @@
     if (!input || !word) return;
     input.placeholder = word;
     input.setAttribute('aria-label', word);
+    pages(target.shadowRoot, input);
   });
 })();

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.8
+
+- Before you type, the search panel lists the pages in the menu's order. Arrows move through them. The panel has no borders.
+
 ## 0.0.7
 
 - A closed collapsible block had less space under its title than over it.
