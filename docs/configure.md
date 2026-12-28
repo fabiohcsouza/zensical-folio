@@ -38,7 +38,7 @@ one set per site.
 | Accent     | `default`, `blue`, `violet`, `pink`, `red`, `orange`, `yellow`, `green` | `accent`   | yes    |
 | Density    | `compact`, `normal`, `large`                                       | `density`       | yes    |
 | Text size  | 90, 100, 110, 125%                                                 | no              | yes    |
-| Text width | normal, wide                                                       | no              | yes    |
+| Text width | compact, normal, large (no limit)                                  | no              | yes    |
 | Animations | on, off                                                            | no              | yes    |
 | Base color | `neutral`, `zinc`, `slate`, `stone`, `gray`                        | `base`          | no     |
 | Radius     | `0`, `0.3`, `0.5`, `0.625`, `0.75`, `1` (rem, as in shadcn)         | `radius`        | no     |

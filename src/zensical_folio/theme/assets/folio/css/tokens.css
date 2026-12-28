@@ -63,7 +63,9 @@ html:root {
 :root[data-folio-text="90"] { --folio-scale: 0.9; }
 :root[data-folio-text="110"] { --folio-scale: 1.1; }
 :root[data-folio-text="125"] { --folio-scale: 1.25; }
-:root[data-folio-width="wide"] { --folio-column: 52rem; }
+:root[data-folio-width="compact"] { --folio-column: 28rem; }
+/* No limit: the text reaches the menu, the contents and the edge of the window. */
+:root[data-folio-width="wide"] { --folio-column: 100vw; }
 
 /* Radius: shadcn's rem values, at 16px a rem. */
 :root:where(:has(meta[content~="radius-0"])) { --folio-radius: 0px; --folio-radius-s: 0px; --folio-radius-xs: 0px; }

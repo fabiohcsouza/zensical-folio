@@ -333,6 +333,12 @@
   padding: var(--folio-8) var(--folio-6) var(--folio-6);
 }
 
+/* The widest text: the home page and its footer reach the edges too. */
+:root[data-folio-width="wide"] .folio-home,
+:root[data-folio-width="wide"] .md-main:has(.folio-home) + .md-footer .folio-footer__inner {
+  max-width: none;
+}
+
 @media screen and (min-width: 60em) {
   .folio-hero--media {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
