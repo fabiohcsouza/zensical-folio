@@ -80,4 +80,25 @@ body input:focus-visible + label {
   .md-main__inner:has(> .folio-side--off) .folio-main {
     grid-column: 2;
   }
+
+  /* The widest text keeps no empty column, where there is no menu or no contents. */
+  :root[data-folio-width="wide"] .md-main__inner.md-grid:not(:has(> .folio-toc > .folio-contents)) {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+
+  :root[data-folio-width="wide"] .md-main__inner.md-grid:has(> .folio-side--off) {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+
+    > .folio-main { grid-column: 1; }
+    > .folio-toc { grid-column: 2; }
+  }
+
+  :root[data-folio-width="wide"] .md-main__inner.md-grid:has(> .folio-side--off):not(:has(> .folio-toc > .folio-contents)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* A page without headings has an empty contents box: it takes no place. */
+  :root[data-folio-width="wide"] .folio-toc:not(:has(> .folio-contents)) {
+    display: none;
+  }
 }

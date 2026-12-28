@@ -132,6 +132,8 @@ def test_appearance_options_reach_the_page_and_unknown_ones_are_dropped(
     assert found
     assert found.group(1).strip() == expected
     assert 'id="folio-look"' in page
+    for width in ("compact", "normal", "wide"):
+        assert f'name="folio-width" value="{width}"' in page
 
 
 def test_home_terminal_hides_text_only_through_an_animation() -> None:

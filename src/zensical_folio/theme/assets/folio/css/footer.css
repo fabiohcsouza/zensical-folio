@@ -167,6 +167,11 @@
     /* the same centre as the column above */
     margin-left: max(0px, calc((100% - 13rem - var(--folio-column) - 2 * var(--folio-gutter)) / 2));
   }
+
+  /* The widest text without a menu starts at the edge, and so does the footer. */
+  :root[data-folio-width="wide"] .md-main:has(.folio-side--off) + .md-footer .folio-footer__inner {
+    padding-left: var(--folio-gutter);
+  }
 }
 
 @media screen and (min-width: 76.25em) {
