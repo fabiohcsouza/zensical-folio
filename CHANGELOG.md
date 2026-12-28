@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.10
+
+- The theme's styles and scripts have the version in their address, so a browser does not keep
+  the old ones after an update.
+- Docs: build the site again after a release, or the header shows the previous version.
+
 ## 0.0.9
 
 - `partials/home/extra.html`: an empty place on the home page for your own block, under the buttons.

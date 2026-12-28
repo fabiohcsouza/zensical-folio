@@ -1,6 +1,10 @@
 {#- The theme's page. A project that overrides main.html extends this file. -#}
 {% extends "base.html" %}
 
+{#- The theme's version in the address of its files: a browser that kept the old ones asks again.
+    A test keeps it equal to the package's. -#}
+{% set v = "?v=0.0.10" %}
+
 {#- A nav entry may be another site. The browser fetches rel=next ahead: not from there. -#}
 {% block site_meta %}
   {{ super() | replace('rel="prev" href="http', 'rel="external" href="http') | replace('rel="next" href="http', 'rel="external" href="http') }}
@@ -10,7 +14,7 @@
   {{ super() }}
   <link rel="preload" href="{{ 'assets/folio/fonts/geist-wght-normal.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   {% for name in ["tokens", "layout", "header", "nav", "content", "code", "footer", "home", "appearance", "print"] %}
-    <link rel="stylesheet" href="{{ ('assets/folio/css/' ~ name ~ '.css') | url }}">
+    <link rel="stylesheet" href="{{ ('assets/folio/css/' ~ name ~ '.css') | url }}{{ v }}">
   {% endfor %}
 {% endblock %}
 
@@ -48,8 +52,7 @@
 
 {% block scripts %}
   {{ super() }}
-  <script src="{{ 'assets/folio/js/folio.js' | url }}"></script>
-  <script src="{{ 'assets/folio/js/zoom.js' | url }}"></script>
-  <script src="{{ 'assets/folio/js/slides.js' | url }}"></script>
-  <script src="{{ 'assets/folio/js/appearance.js' | url }}"></script>
+  {% for name in ["folio", "zoom", "slides", "appearance"] %}
+    <script src="{{ ('assets/folio/js/' ~ name ~ '.js') | url }}{{ v }}"></script>
+  {% endfor %}
 {% endblock %}
