@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.10
 
 - The theme's styles and scripts have the version in their address, so a browser does not keep
   the old ones after an update.
