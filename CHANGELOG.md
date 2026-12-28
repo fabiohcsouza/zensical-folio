@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.11
 
 - Text width: compact, normal and large. Large has no limit: the text fills the window beside the menu and the contents. Before, it was a wider column.
 
