@@ -4,6 +4,8 @@
 
 The numbers go to `partials/folio/facts.html` in the project's `custom_dir`, which layers
 over the empty one of the theme. A missing number is left out; nothing here fails a build.
+Pages may write `%%VERSION%%`, `%%SIZE:<asset>%%` and `%%SHA256:<asset>%%`: the theme fills
+them from the latest release.
 """
 
 import json
@@ -18,6 +20,7 @@ from pathlib import Path
 API = "https://api.github.com/repos/"
 # The tag comes from outside and ends up in a template: plain version characters only.
 VERSION = re.compile(r"[\w.+-]{1,32}", re.ASCII)
+SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
 def short(count: object) -> str | None:
@@ -28,6 +31,16 @@ def short(count: object) -> str | None:
         if count >= limit:
             return f"{count / size:.1f}".removesuffix(".0") + unit
     return str(count)
+
+
+def size(count: int) -> str:
+    """22733652 -> "22.7 MB". Bytes below a thousand stay bytes."""
+    if count < 1000:
+        return f"{count} B"
+    for limit, unit in ((1_000_000_000, "GB"), (1_000_000, "MB"), (1000, "KB")):
+        if count >= limit:
+            return f"{count / limit:.1f}".removesuffix(".0") + f" {unit}"
+    raise AssertionError  # every count is below 1000 or reaches a unit
 
 
 def fetch(url: str) -> dict:
@@ -45,15 +58,33 @@ def fetch(url: str) -> dict:
         return {}
 
 
-def gather(repo: str) -> dict[str, str]:
-    """The facts of `owner/repo` that exist: version, stars, forks."""
+def assets(release: dict) -> dict[str, dict[str, str]]:
+    """The files of a release by name: size and sha256, each only when it is known."""
+    found = {}
+    for asset in release.get("assets") or []:
+        name, count = asset.get("name"), asset.get("size")
+        if not isinstance(name, str) or not isinstance(count, int):
+            continue
+        entry = {"size": size(count)} if count >= 0 else {}
+        digest = str(asset.get("digest") or "").removeprefix("sha256:")
+        if SHA256.fullmatch(digest):
+            entry["sha256"] = digest
+        if entry:
+            found[name] = entry
+    return found
+
+
+def gather(repo: str) -> dict[str, object]:
+    """The facts of `owner/repo` that exist: version, stars, forks, release assets."""
     info = fetch(API + repo)
-    tag = str(fetch(f"{API}{repo}/releases/latest").get("tag_name") or "") if info else ""
+    release = fetch(f"{API}{repo}/releases/latest") if info else {}
+    tag = str(release.get("tag_name") or "")
     version = re.sub(r"^v(?=\d)", "", tag)
     facts = {
         "version": version if VERSION.fullmatch(version) else None,
         "stars": short(info.get("stargazers_count")),
         "forks": short(info.get("forks_count")),
+        "assets": assets(release),
     }
     return {name: value for name, value in facts.items() if value}
 

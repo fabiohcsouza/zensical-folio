@@ -81,6 +81,18 @@ It writes `overrides/partials/folio/facts.html`. Add that file to `.gitignore`. 
 When something cannot be read, the command warns, exits with success and the header shows
 the rest. Zeros are left out.
 
+A page can use the latest release without a version written by hand. Add `tokens: true` to
+its front matter and the theme fills these tokens in the text and links of the page body from
+the same file. A token with no data stays as written, so the page shows it. The page
+description, the search index, and a code block whose language splits the token keep it as
+written.
+
+| Token                     | Becomes                                      |
+| ------------------------- | -------------------------------------------- |
+| `%%VERSION%%`             | The release tag without the `v`, such as `1.2.3`. |
+| `%%SIZE:<asset>%%`        | The file's size in the release, such as `22.7 MB`. |
+| `%%SHA256:<asset>%%`      | The file's SHA256, when GitHub reports it.   |
+
 [Publish](publish.md) has the workflow.
 
 ## Zensical settings

@@ -30,6 +30,18 @@
   {% if not (config.extra.folio or {}).mermaid %}
     {% set body = body | replace('<pre class="mermaid">', '<pre class="folio-diagram">') %}
   {% endif %}
+  {#- Tokens from the latest release (the facts file), on pages with tokens: true. -#}
+  {% if page.meta and page.meta.tokens %}
+    {% import "partials/folio/facts.html" as data %}
+    {% set facts = data.facts %}
+    {% if facts.version %}{% set body = body | replace("%%VERSION%%", facts.version) %}{% endif %}
+    {% set out = namespace(value=body) %}
+    {% for name, asset in (facts.assets or {}) | items %}
+      {% set out.value = out.value | replace("%%SIZE:" ~ name ~ "%%", asset.size) %}
+      {% if asset.sha256 %}{% set out.value = out.value | replace("%%SHA256:" ~ name ~ "%%", asset.sha256) %}{% endif %}
+    {% endfor %}
+    {% set body = out.value %}
+  {% endif %}
   {{ pager }}
   {{ body | replace("</h1>", "</h1>" ~ under) }}
   {#- Previous and next, at the end of the content, above the footer's line. -#}

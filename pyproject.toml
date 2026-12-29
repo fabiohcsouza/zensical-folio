@@ -1,6 +1,6 @@
 [project]
 name = "zensical-folio"
-version = "0.0.11"
+version = "0.0.12"
 description = "A documentation theme for Zensical, styled after the shadcn docs."
 readme = "README.md"
 license = "MIT"
@@ -54,5 +54,5 @@ lint = "ruff format --check && ruff check && rumdl check ."
 check = "task lint && pytest -q"
 
 [tool.rumdl.MD033]
-# Captions (docs/writing/pictures.md) and the light/dark screenshot in the README.
-allowed-elements = ["figure", "figcaption", "picture", "source", "img"]
+# Captions (docs/writing/pictures.md), the light/dark screenshot in the README, the info icon.
+allowed-elements = ["figure", "figcaption", "picture", "source", "img", "span"]
