@@ -23,6 +23,7 @@ Each one has a model under [Examples](examples/install.md).
 
 | File                               | When                            |
 | ---------------------------------- | ------------------------------- |
+| `download.md`                      | The app ships installers.       |
 | `examples.md` or `examples/`       | There are programs to run.      |
 | `troubleshooting.md`               | Users hit known errors.         |
 | `architecture.md`, `development.md` | Others contribute to the code.  |
@@ -94,6 +95,7 @@ nav = [
   { "Home" = "index.md" },
   { "Get started" = [
     { "Install" = "install.md" },
+    { "Download" = "download.md" },
     { "Getting started" = "getting-started.md" },
     { "Troubleshooting" = "troubleshooting.md" },
   ] },

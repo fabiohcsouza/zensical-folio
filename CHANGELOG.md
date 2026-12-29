@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.0.12
+
+- Download page model: three cards per system with an info icon, a check of the file, and tabs
+  for other ways.
+- `%%VERSION%%`, `%%SIZE:<asset>%%` and `%%SHA256:<asset>%%` in a page come from the latest
+  release (the facts file).
+- `grid cards cols-3`: three narrow cards in a row.
+- `.folio-info`: an info icon with a tooltip.
+
 ## 0.0.11
 
 - Text width: compact, normal and large. Large has no limit: the text fills the window beside the menu and the contents. Before, it was a wider column.

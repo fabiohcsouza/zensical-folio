@@ -1,5 +1,6 @@
 """Build a small project with the theme and check what comes out."""
 
+import json
 import re
 import subprocess
 import sys
@@ -48,13 +49,18 @@ graph TD; a --> b
 """
 
 
-def build(root: Path, extra: str = "") -> Path:
+def build(
+    root: Path,
+    extra: str = "",
+    facts: str = '{% set facts = {"stars": "1.2k"} %}',
+    page: str = PAGE,
+) -> Path:
     (root / "docs").mkdir()
     (root / "zensical.toml").write_text(CONFIG + extra, encoding="utf-8")
     partial = root / "overrides" / "partials" / "folio" / "facts.html"
     partial.parent.mkdir(parents=True)
-    partial.write_text('{% set facts = {"stars": "1.2k"} %}', encoding="utf-8")
-    (root / "docs" / "index.md").write_text(PAGE, encoding="utf-8")
+    partial.write_text(facts, encoding="utf-8")
+    (root / "docs" / "index.md").write_text(page, encoding="utf-8")
     subprocess.run(
         [sys.executable, "-m", "zensical", "build", "--strict"], cwd=root, check=True, timeout=300
     )
@@ -93,6 +99,39 @@ def test_build_has_theme_assets_and_fetches_nothing_from_elsewhere(tmp_path: Pat
     for file in ours:
         found = FETCHED.search(file.read_text(encoding="utf-8"))
         assert not found, f"{file}: {found.group()}"
+
+
+def test_page_tokens_come_from_the_latest_release(tmp_path: Path) -> None:
+    sha = "a" * 64
+    facts = (
+        "{% set facts = "
+        + json.dumps(
+            {"version": "1.2.3", "assets": {"app-1.2.3.msi": {"size": "22.7 MB", "sha256": sha}}}
+        )
+        + " %}"
+    )
+    page = (
+        "---\ntokens: true\n---\n\n"
+        "# Title\n\n"
+        "Version %%VERSION%%. "
+        "[%%SIZE:app-%%VERSION%%.msi%%](https://example.com/app-%%VERSION%%.msi)\n\n"
+        "SHA256: %%SHA256:app-%%VERSION%%.msi%% and %%SIZE:missing.zip%%\n\n"
+        "```bash\ncp app-%%VERSION%%.msi /tmp\n```\n"
+    )
+    site = build(tmp_path, facts=facts, page=page)
+    text = (site / "index.html").read_text(encoding="utf-8")
+    assert "Version 1.2.3." in text
+    assert "22.7 MB" in text
+    assert "app-1.2.3.msi" in text
+    assert "SHA256: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and" in text
+    assert "%%SIZE:missing.zip%%" in text
+    assert "cp app-1.2.3.msi /tmp" in re.sub(r"<[^>]+>", "", text)
+
+    # Without tokens: true the page keeps the tokens as written, as the docs that explain them do.
+    other = tmp_path / "other"
+    other.mkdir()
+    site = build(other, facts=facts, page="# Title\n\nVersion %%VERSION%%.\n")
+    assert "%%VERSION%%" in (site / "index.html").read_text(encoding="utf-8")
 
 
 def test_own_mermaid_keeps_the_diagram_and_loads_it_before_the_built_in_script(
